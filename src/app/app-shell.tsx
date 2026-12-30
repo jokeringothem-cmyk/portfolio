@@ -24,14 +24,11 @@ import {
   Copy,
   Check,
   ChevronDown,
-  Archive,
   Sun,
   Play,
 } from "lucide-react";
 import { studies, type Study } from "@/data/studies";
-import type { Project } from "@/lib/api";
 import { LocaleProvider, useLocale } from "@/lib/locale";
-import { ProjectSection } from "@/components/ProjectSection";
 import { SplatViewer } from "@/components/SplatViewer";
 import { Campus } from "@/components/Campus";
 import { PoseResults } from "@/components/PoseResults";
@@ -91,6 +88,43 @@ const results = [
   "排水渠现场记录|Field footage",
   "多机地图探索|Fleet exploration",
   "29 自由度人形机器人|29-DOF humanoid",
+];
+const contributions: [string, string, string, string, string][] = [
+  [
+    "Streaming perception",
+    "面向连续视频理解的层级化时序决策架构|Hierarchical temporal decision architecture for streaming video understanding",
+    "将 Qwen3-VL-4B 视觉表征与独立的 390 万参数三动作决策头协同，联合处理回答、等待与主动提醒的时机选择。|Couple Qwen3-VL-4B visual representations with a separate 3.9M-parameter, three-action policy for answer, wait and proactive-alert timing.",
+    "OVO-Bench REC · 40 段视频 · 204 个检查点|OVO-Bench REC · 40 videos · 204 checkpoints",
+    "javis",
+  ],
+  [
+    "Temporal memory",
+    "长时视觉记忆的事件级索引与定点回溯|Event-level indexing and temporal retrieval in long-horizon visual memory",
+    "围绕连续视频构建可查询的事件记忆，使系统能够依据用户给定的时间位置回溯场景变化与动作状态。|Index events in a continuous video stream so the system can retrieve scene changes and action states at a user-specified time.",
+    "演示回查间隔 · 115 分钟|Demonstrated retrieval interval · 115 minutes",
+    "javis",
+  ],
+  [
+    "Geometric pose estimation",
+    "基于几何模板检索的零样本 CAD 六自由度位姿估计|Zero-shot six-degree-of-freedom CAD pose estimation via geometric template retrieval",
+    "由 STEP 几何模型生成可检索模板，在标定深度观测上完成工件类别识别与平移、旋转估计，无需针对新工件重新训练分类器。|Retrieve templates generated from STEP geometry to estimate part identity, translation and rotation from calibrated depth, without retraining for new parts.",
+    "仿真 · 单件姿态识别 131 / 132|Simulation · single-part pose identification 131 / 132",
+    "cad",
+  ],
+  [
+    "Embodied navigation",
+    "面向跨楼层场景的视觉语义导航与多传感器定位|Visual-semantic navigation and multisensor localization across floors",
+    "融合视觉路标、激光惯性里程计、轮速与 IMU，并将电梯乘坐纳入闭环导航流程，完成楼宇间长程目标到达。|Fuse visual landmarks, lidar-inertial odometry, wheel odometry and IMU, with elevator use integrated into closed-loop navigation.",
+    "仿真路线 · 99.85 m · 0 次碰撞|Simulated route · 99.85 m · 0 collisions",
+    "campus",
+  ],
+  [
+    "Vision-language-action learning",
+    "冻结视觉基础模型上的动作块强化学习适配|Action-chunk reinforcement-learning adaptation on frozen visual foundation features",
+    "在冻结 π0.5 视觉特征与策略表征的条件下训练动作策略，以紧凑读出 token 融合观测和参考动作，形成分块控制输出。|Train an action policy over frozen π0.5 visual features, using a compact readout token to fuse observations and reference actions into action chunks.",
+    "LIBERO 单任务 · 成功率 60 / 60 · 平均控制步数减少 4.6%|Single LIBERO task · 60 / 60 successes · 4.6% fewer mean control steps",
+    "rlt",
+  ],
 ];
 const labels = [
   "Javis",
@@ -182,8 +216,8 @@ function NavBar({ top }: { top: boolean }) {
         <Orbit size={23} /> Steven Sun
       </a>
       <nav>
+        <a href="#contributions">{t("创新贡献|Contributions")}</a>
         <a href="#work">{t("项目|Projects")}</a>
-        <a href="#archive">{t("归档|Archive")}</a>
         <a href="#contact">{t("联系|Contact")}</a>
       </nav>
       <div className="right">
@@ -213,9 +247,9 @@ function NavBar({ top }: { top: boolean }) {
                 {p.name}
               </a>
             ))}
-            <a href="#archive">
-              <Archive />
-              {t("旧作归档|Archive")}
+            <a href="#contributions">
+              <BrainCircuit />
+              {t("核心创新贡献|Research contributions")}
             </a>
             <a href="#contact">
               <Mail />
@@ -289,6 +323,36 @@ function Home() {
             </a>
           ))}
         </nav>
+      </div>
+    </section>
+  );
+}
+function Contributions() {
+  const t = useText();
+  return (
+    <section className="contributions wrap" id="contributions">
+      <div className="contribHead">
+        <div>
+          <div className="eyebrow">RESEARCH CONTRIBUTIONS / 2026</div>
+          <h2>{t("核心学术贡献|Selected research contributions")}</h2>
+        </div>
+        <strong className="contribCount">
+          05<span> / CONTRIBUTIONS</span>
+        </strong>
+      </div>
+      <div className="contribGrid">
+        {contributions.map(([area, title, description, evidence, id], i) => (
+          <a className="contribCard" href={"#" + id} key={i}>
+            <div className="contribMeta">
+              <span>{fmt(i + 1)}</span>
+              <span>{area}</span>
+              <ArrowUpRight size={18} />
+            </div>
+            <h3>{t(title)}</h3>
+            <p>{t(description)}</p>
+            <div className="contribEvidence">{t(evidence)}</div>
+          </a>
+        ))}
       </div>
     </section>
   );
@@ -399,11 +463,6 @@ function Index({
           ) : null,
         )}
       </div>
-      <a href="#archive" className="archiveLink">
-        <Archive />
-        {t("查看早期项目与原始演示|Browse earlier projects and demos")}
-        <ArrowUpRight />
-      </a>
     </section>
   );
 }
@@ -930,17 +989,12 @@ function Contact() {
     </section>
   );
 }
-function Studio({ projects }: { projects: Project[] }) {
+function Studio() {
   const t = useText(),
     [hash, set] = useState(""),
     [top, atTop] = useState(true),
     [filter, choose] = useState("All");
-  const archive = projects.filter((p) =>
-    ["wishnav", "research-assistant", "rrllm"].includes(p.slug),
-  );
-  const p = studies.find((x) => x.id === (aliases[hash] || hash)),
-    old = archive.find((a) => a.slug === hash);
-  const archived = hash === "archive" || !!old;
+  const p = studies.find((x) => x.id === (aliases[hash] || hash));
   useEffect(() => {
     const change = () => {
         set(location.hash.slice(1));
@@ -965,38 +1019,14 @@ function Studio({ projects }: { projects: Project[] }) {
   }, [hash, p]);
   return (
     <div className="studio">
-      <NavBar top={top && !p && !archived} />
+      <NavBar top={top && !p} />
       <main>
         {p ? (
           <Detail p={p} key={p.id} />
-        ) : archived ? (
-          <div className="archive">
-            <div className="wrap">
-              <a className="back" href="#work">
-                <ArrowLeft />
-                {t("返回项目|Back to work")}
-              </a>
-              <h1>{t("早期项目|Archive")}</h1>
-              <div className="links">
-                {archive.map((a) => (
-                  <a key={a.slug} href={"#" + a.slug}>
-                    {a.title}
-                    <ArrowDown size={17} />
-                  </a>
-                ))}
-              </div>
-            </div>
-            {archive.map((x, i) => (
-              <ProjectSection
-                p={{ ...x, github_url: null }}
-                key={x.slug}
-                index={i}
-              />
-            ))}
-          </div>
         ) : (
           <>
             <Home />
+            <Contributions />
             <Index filter={filter} choose={choose} />
           </>
         )}
@@ -1006,10 +1036,10 @@ function Studio({ projects }: { projects: Project[] }) {
     </div>
   );
 }
-export function AppShell({ projects }: { projects: Project[] }) {
+export function AppShell() {
   return (
     <LocaleProvider>
-      <Studio projects={projects} />
+      <Studio />
     </LocaleProvider>
   );
 }
