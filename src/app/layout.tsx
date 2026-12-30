@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Research Portfolio — AI × Robotics | 人工智能与机器人研究作品集",
+  title: "Steven Sun | AI & Robotics Research",
   description:
-    "Personal research portfolio: reinforcement learning, robot locomotion, aerial autonomy, multi-agent systems, and foundation model applications. 个人研究作品集。",
+    "Steven Sun 的具身智能研究作品集。On-device vision, CAD pose estimation, autonomous navigation, manipulation and flight.",
 };
 
 export default function RootLayout({
@@ -25,7 +25,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="zh"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[#0a0a0b] text-[#f5f5f7] antialiased">{children}</body>

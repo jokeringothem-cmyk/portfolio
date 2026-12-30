@@ -7,7 +7,7 @@ interface VisitorStats {
   value: number;
 }
 
-const BASE_PATH_STYLE = `<style>path{fill:rgba(255,255,255,0.08);stroke:rgba(255,255,255,0.18);stroke-width:0.5;vector-effect:non-scaling-stroke;transition:fill 0.4s,fill-opacity 0.4s}</style>`;
+const BASE_PATH_STYLE = `<style>.visitor-map path{fill:rgba(255,255,255,0.08);stroke:rgba(255,255,255,0.18);stroke-width:0.5;vector-effect:non-scaling-stroke;transition:fill 0.4s,fill-opacity 0.4s}</style>`;
 
 const COUNTRY_NAMES: Record<string, string> = {
   af: "Afghanistan", al: "Albania", dz: "Algeria", ao: "Angola", ar: "Argentina",
@@ -143,7 +143,7 @@ export function VisitorMap() {
       <div className="w-full max-w-[680px] mx-auto">
         {svgText ? (
           <div
-            ref={containerRef}
+            className="visitor-map" ref={containerRef}
             dangerouslySetInnerHTML={{ __html: svgText }}
           />
         ) : (

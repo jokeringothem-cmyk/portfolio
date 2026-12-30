@@ -1,28 +1,37 @@
 "use client";
-
+import { ArrowUp } from "lucide-react";
 import { useLocale } from "@/lib/locale";
-import { VisitorMap } from "@/components/VisitorMap";
-
+import { VisitorMap } from "./VisitorMap";
 export function Footer() {
-  const { t } = useLocale();
-
+  const { locale } = useLocale();
   return (
-    <footer className="relative bg-[#0a0a0b] py-12 sm:py-16 overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col items-center text-center gap-4">
-          <p className="text-sm text-[#f5f5f7] font-medium">{t("footer.openSource")}</p>
-          <p className="text-xs text-[#98989d] max-w-sm leading-relaxed">
-            {t("footer.license")}
-          </p>
-
-          <div className="mt-4">
-            <VisitorMap />
+    <footer className="py-12">
+      <div className="wrap">
+        <div className="grid gap-8 sm:grid-cols-2 items-center">
+          <div>
+            <h2 className="text-3xl tracking-tight font-medium">Steven Sun</h2>
+            <p className="text-sm text-teal-100/80 mt-3">
+              {locale === "en"
+                ? "Open to positions in embodied AI and robotics."
+                : "正在寻找具身智能与机器人方向的工作机会。"}
+            </p>
+            <a
+              href="#home"
+              className="inline-flex gap-2 mt-8 text-sm items-center"
+            >
+              <ArrowUp size={16} />
+              {locale === "en" ? "Back to desktop" : "回到桌面"}
+            </a>
           </div>
-
-          <p className="text-[10px] tracking-[0.15em] uppercase text-[#98989d]/40 mt-6">
-            {t("footer.copyright", { year: new Date().getFullYear() })}
-          </p>
+          <VisitorMap />
+        </div>
+        <div className="text-xs border-t border-white/15 pt-5 mt-8 flex justify-between text-teal-50/70">
+          <span>© {new Date().getFullYear()} Steven Sun</span>
+          <span>
+            {locale === "en"
+              ? "AI-generated cover illustration"
+              : "封面为 AI 生成插画"}
+          </span>
         </div>
       </div>
     </footer>

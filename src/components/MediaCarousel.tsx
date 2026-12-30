@@ -2,9 +2,10 @@
 
 import { useRef, useState, useEffect, useCallback } from "react";
 import { VideoPlayer } from "./VideoPlayer";
+import { SplatViewer } from "./SplatViewer";
 
 export interface MediaItem {
-  type: "video" | "image";
+  type: "video" | "image" | "splat";
   path: string;
   label?: string;
 }
@@ -67,8 +68,10 @@ export function MediaCarousel({ items }: { items: MediaItem[] }) {
             <div className="w-full max-h-[50vh] sm:max-h-[60vh] rounded-xl sm:rounded-2xl overflow-hidden border border-zinc-800/80 bg-zinc-900/40 backdrop-blur-sm flex items-center justify-center">
               {item.type === "video" ? (
                 <VideoPlayer src={item.path} className="w-full max-h-[50vh] sm:max-h-[60vh]" />
+              ) : item.type === "splat" ? (
+                <SplatViewer src={item.path} className="w-full aspect-video max-h-[50vh] sm:max-h-[60vh]" />
               ) : (
-                <img
+                <img loading="lazy"
                   src={item.path}
                   alt={item.label || ""}
                   className="w-full max-h-[50vh] sm:max-h-[60vh] object-contain"

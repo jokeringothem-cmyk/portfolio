@@ -2,11 +2,13 @@
 
 import { useLocale } from "@/lib/locale";
 
-export function Hero() {
-  const { t } = useLocale();
+import type { Project } from "@/lib/api";
+
+export function Hero({ projects }: { projects: Project[] }) {
+  const { t, locale } = useLocale();
 
   return (
-    <section className="relative pt-36 pb-24 sm:pt-52 sm:pb-36 bg-[#0a0a0b] text-center overflow-hidden">
+    <section className="relative pt-36 pb-24 sm:pt-36 sm:pb-24 bg-[#0a0a0b] text-center overflow-hidden">
       {/* Animated orbs */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div className="absolute top-20 left-[10%] w-80 h-80 bg-gradient-to-br from-blue-500/8 to-purple-500/5 rounded-full blur-3xl animate-float-slow" />
@@ -17,11 +19,11 @@ export function Hero() {
       </div>
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6">
-        <p className="reveal text-xs font-medium tracking-[0.2em] uppercase text-[#98989d] mb-6">
+        <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#98989d] mb-6">
           {t("hero.label")}
         </p>
 
-        <h1 className="reveal text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] mb-6">
+        <h1 className="text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] mb-6">
           <span className="text-[#f5f5f7]">{t("hero.title1")}</span>
           <br />
           <span className="bg-gradient-to-r from-[#2997ff] via-[#7b61ff] to-[#2997ff] bg-clip-text text-transparent">
@@ -29,18 +31,23 @@ export function Hero() {
           </span>
         </h1>
 
-        <p className="reveal text-lg sm:text-xl text-[#98989d] max-w-xl mx-auto leading-relaxed">
+        <p className="text-lg sm:text-xl text-[#98989d] max-w-xl mx-auto leading-relaxed">
           {t("hero.subtitle")}
         </p>
-        <p className="reveal mt-2 text-sm text-[#98989d]/60 max-w-lg mx-auto leading-relaxed">
-          {t("hero.desc")}
+        <p className="mt-2 text-sm text-zinc-400 max-w-lg mx-auto leading-relaxed">
+          {t("hero.desc", { n: projects.length })}
         </p>
 
-        <div className="reveal mt-16 flex flex-col items-center gap-2">
-          <span className="text-[10px] tracking-[0.2em] uppercase text-[#98989d]/40">{t("hero.scroll")}</span>
-          <div className="w-5 h-8 rounded-full border border-white/[0.08] flex justify-center">
-            <div className="w-1 h-1.5 bg-[#98989d]/30 rounded-full mt-1.5 animate-scroll-dot" />
-          </div>
+        <div className="mt-10 grid gap-3 sm:grid-cols-3 text-left">
+          {projects.slice(0, 3).map((p, i) => (
+            <a key={p.slug} href={`#${p.slug}`} className="group rounded-2xl border border-white/10 bg-white/[.035] p-5 hover:border-blue-400/60 transition-colors">
+              <span className="flex justify-between font-mono text-xs text-blue-300">
+                0{i+1} / {p.category} <span aria-hidden="true">↘</span>
+              </span>
+              <strong className="block mt-4 text-xl">{p.title}</strong>
+              <span className="block mt-1 text-sm text-zinc-400">{locale === "en" ? p.subtitle_en : p.subtitle}</span>
+            </a>
+          ))}
         </div>
       </div>
     </section>

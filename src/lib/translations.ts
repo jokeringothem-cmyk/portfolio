@@ -5,11 +5,11 @@ export const translations: Record<string, Record<Locale, string>> = {
   "nav.portfolio": { zh: "Portfolio", en: "Portfolio" },
 
   // Hero
-  "hero.label": { zh: "Research Portfolio 2025", en: "Research Portfolio 2025" },
+  "hero.label": { zh: "Steven Sun · Research Portfolio 2026", en: "Steven Sun · Research Portfolio 2026" },
   "hero.title1": { zh: "AI & Robotics", en: "AI & Robotics" },
   "hero.title2": { zh: "Research", en: "Research" },
   "hero.subtitle": { zh: "强化学习 · 基础模型 · 自主系统", en: "Reinforcement Learning · Foundation Models · Autonomous Systems" },
-  "hero.desc": { zh: "7 个研究项目，覆盖机器人运动控制到多智能体学术助手", en: "7 research projects spanning robot locomotion to multi-agent academic assistants" },
+  "hero.desc": { zh: "{n} 个项目，从实时视频理解、机械臂装配到自主导航。", en: "{n} projects in streaming vision, robot manipulation and autonomous navigation." },
   "hero.scroll": { zh: "Scroll", en: "Scroll" },
 
   // ProjectSection buttons
@@ -23,8 +23,8 @@ export const translations: Record<string, Record<Locale, string>> = {
   "bento.highlight": { zh: "创新点 {n}", en: "Highlight {n}" },
 
   // Footer
-  "footer.openSource": { zh: "所有项目开源", en: "All projects open source" },
-  "footer.license": { zh: "MIT 许可协议。持续更新中。", en: "MIT licensed. Continuously updated." },
+  "footer.openSource": { zh: "Steven Sun", en: "Steven Sun" },
+  "footer.license": { zh: "项目持续更新中", en: "Research in progress" },
   "footer.copyright": { zh: "© {year} Research Portfolio", en: "© {year} Research Portfolio" },
 
   // Loading

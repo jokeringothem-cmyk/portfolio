@@ -1,1 +1,974 @@
-[{"slug": "np3o", "title": "NP3O", "title_en": "NP3O", "subtitle": "Barlow Twins 对比学习 · Cost-Constrained PPO · 四条腿机器人运动", "subtitle_en": "Barlow Twins Contrastive Learning · Cost-Constrained PPO · Quadrupedal Locomotion", "category": "Reinforcement Learning", "category_en": "Reinforcement Learning", "brief": "下一代 PPO 变体。Barlow Twins 对比学习替代标准 RMA teacher-student 蒸馏，1600 轮即收敛——超越 10000 轮基线，跟踪精度与稳定性均更优。", "brief_en": "A next-generation PPO variant. Barlow Twins contrastive learning replaces standard RMA teacher-student distillation — converges in 1,600 iterations, outperforming the 10,000-iteration baseline in both tracking accuracy and stability.", "media_type": "dual-video", "video_path": null, "video_left_path": "/media/np3o_mymodel_1600iter.mp4", "video_left_label": "NP3O · 1600 轮", "video_left_label_en": "NP3O · 1,600 Iterations", "video_right_path": "/media/go2_walking.mp4", "video_right_label": "NP3O · 10000 轮 Benchmark", "video_right_label_en": "NP3O · 10,000 Iter Benchmark", "poster_path": null, "code_path": "/code/np3o.zip", "code_label": null, "code_label_en": null, "results_path": null, "results_label": null, "results_label_en": null, "gallery": null, "github_url": "https://github.com/jokeringothem-cmyk/np3o", "bg_color": "bg-white", "sort_order": 0, "id": 1, "highlights": [{"content": "Barlow Twins 损失函数对比过去与未来 5 帧本体感知窗口——无需特权信息即可学习时不变表征", "content_en": "Barlow Twins loss over past/future 5-frame proprioceptive windows — learns time-invariant representations without privileged information", "sort_order": 0, "id": 1, "project_id": 1}, {"content": "Cost-Constrained PPO：3 项安全约束（关节限位/力矩/速度），Softplus 成本 critic，k 值退火课程", "content_en": "Cost-Constrained PPO: 3 safety constraints (joint limits/torque/velocity), Softplus cost critic, k-value annealing curriculum", "sort_order": 1, "id": 2, "project_id": 1}, {"content": "速度预测辅助头：MSE(z_vel, priv_vel)——编码器从历史状态预测机器人速度", "content_en": "Velocity prediction auxiliary head: MSE(z_vel, priv_vel) — encoder predicts robot velocity from historical states", "sort_order": 2, "id": 3, "project_id": 1}, {"content": "10+ Actor 变体探索：VQ-VAE、Beta-VAE、Masked AE、SimSiam、MoE(8 experts)、Transformer+Barlow、RNN+Lipschitz", "content_en": "10+ Actor variants explored: VQ-VAE, Beta-VAE, Masked AE, SimSiam, MoE (8 experts), Transformer+Barlow, RNN+Lipschitz", "sort_order": 3, "id": 4, "project_id": 1}, {"content": "H100 部署：4096 环境 × 24 步/rollout，graphics_device_id=-1 绕过图形栈", "content_en": "H100 deployment: 4096 environments × 24 steps/rollout, graphics_device_id=-1 bypasses graphics stack", "sort_order": 4, "id": 5, "project_id": 1}, {"content": "model_1600 全面优于 author_10000：总奖励 0.058→0.056，基座高度 0.31→0.27m，跟踪误差 0.191→0.244", "content_en": "model_1600 comprehensively outperforms author_10000: total reward 0.058→0.056, base height 0.31→0.27m, tracking error 0.191→0.244", "sort_order": 5, "id": 6, "project_id": 1}], "tags": [], "created_at": "2026-06-19T08:04:04", "updated_at": "2026-06-19T08:04:04"}, {"slug": "apexnav", "title": "Open Nav", "title_en": "Open Nav", "subtitle": "零样本视觉语言导航 · 4 模型并行感知 · LLM 语义先验 · 室内仿真 + 户外第一人称", "subtitle_en": "Zero-Shot Vision-Language Navigation · 4-Model Parallel Perception · LLM Semantic Priors · Indoor Sim + Outdoor First-Person", "category": "Visual Navigation", "category_en": "Visual Navigation", "brief": "无需环境特定训练的零样本物体搜索。LLM 提供语义先验（物体共现、空间分区概率），4 个基础模型并行感知。8 种室内仿真场景全面验证，扩展至户外城市 3D 第一人称相机实时物体搜索。", "brief_en": "Zero-shot object search without environment-specific training. LLMs provide semantic priors (object co-occurrence, spatial zone probabilities); 4 foundation models run parallel perception. Validated across 8 indoor simulation scenes and extended to outdoor urban 3D first-person real-time object search.", "media_type": "video", "video_path": "/media/apexnav.mp4", "video_left_path": null, "video_left_label": null, "video_left_label_en": null, "video_right_path": null, "video_right_label": null, "video_right_label_en": null, "poster_path": null, "code_path": "/code/apexnav.zip", "code_label": null, "code_label_en": null, "results_path": "/media/apexnav_results.json", "results_label": "Benchmark 结果 (JSON)", "results_label_en": "Benchmark Results (JSON)", "gallery": "[{\"type\": \"video\", \"path\": \"/media/apex.basis.glb_0.mp4\", \"label\": \"室内仿真场景 A\"}, {\"type\": \"video\", \"path\": \"/media/apex.basis.glb_1.mp4\", \"label\": \"室内仿真场景 B\"}, {\"type\": \"video\", \"path\": \"/media/apex.basis.glb_2.mp4\", \"label\": \"室内仿真场景 C\"}, {\"type\": \"video\", \"path\": \"/media/apex.basis.glb_3.mp4\", \"label\": \"室内仿真场景 D\"}, {\"type\": \"video\", \"path\": \"/media/apex.basis.glb_4.mp4\", \"label\": \"室内仿真场景 E\"}, {\"type\": \"video\", \"path\": \"/media/apex.basis.glb_5.mp4\", \"label\": \"室内仿真场景 F\"}, {\"type\": \"video\", \"path\": \"/media/apex.basis.glb_6.mp4\", \"label\": \"室内仿真场景 G\"}, {\"type\": \"video\", \"path\": \"/media/apex.basis.glb_7.mp4\", \"label\": \"室内仿真场景 H\"}, {\"type\": \"video\", \"path\": \"/media/3d_urban_simulation.mp4\", \"label\": \"户外城市 3D 第一人称物体搜索\"}]", "github_url": "https://github.com/jokeringothem-cmyk/open-nav", "bg_color": "bg-[#f5f5f7]", "sort_order": 1, "id": 2, "highlights": [{"content": "LLM 语义先验：为每个目标输出 [similar_objects×3–5, confidence∈[0.25,0.65], room/zone]——空间推理与混淆感知检测", "content_en": "LLM Semantic Priors: outputs [similar_objects×3–5, confidence∈[0.25,0.65], room/zone] per target — spatial reasoning with confusion-aware detection", "sort_order": 0, "id": 7, "project_id": 2}, {"content": "4 模型并行感知：GroundingDINO + YOLOv7（检测）、SAM（分割）、BLIP2（开放词汇场景描述）——每帧并行推理", "content_en": "4-Model Parallel Perception: GroundingDINO + YOLOv7 (detection), SAM (segmentation), BLIP2 (open-vocabulary scene description) — parallel inference per frame", "sort_order": 1, "id": 8, "project_id": 2}, {"content": "语义前沿地图：3D 体素投影 + 语义标签，前沿探索由 LLM 空间先验引导", "content_en": "Semantic Frontier Map: 3D voxel projection + semantic labels, frontier exploration guided by LLM spatial priors", "sort_order": 2, "id": 9, "project_id": 2}, {"content": "TSP 自适应探索：语义前沿上的旅行商问题规划；区域感知策略动态调整搜索行为", "content_en": "TSP Adaptive Exploration: traveling-salesman planning on semantic frontiers; zone-aware strategy dynamically adjusts search behavior", "sort_order": 3, "id": 10, "project_id": 2}, {"content": "8 种室内仿真场景全面评测：不同房间布局、物体配置、光照条件下的零样本导航表现", "content_en": "Evaluated across 8 indoor simulation scenes: varied room layouts, object configurations, and lighting conditions", "sort_order": 4, "id": 11, "project_id": 2}, {"content": "户外第一人称城市搜索：3D 城市场景中第一人称相机实时导航，BLIP2 开放词汇场景查询，动态区域语义标签", "content_en": "Outdoor first-person urban search: real-time navigation with first-person camera in 3D city scenes, BLIP2 open-vocabulary queries, dynamic zone semantic labeling", "sort_order": 5, "id": 12, "project_id": 2}], "tags": [], "created_at": "2026-06-19T08:04:04", "updated_at": "2026-06-19T08:04:04"}, {"slug": "rrllm", "title": "RRLLM", "title_en": "RRLLM", "subtitle": "The Real Real-Time LLM · 8 头并行解码 · vLLM 推理 · AI 虚拟主播", "subtitle_en": "The Real Real-Time LLM · 8-Head Parallel Decoding · vLLM Inference · AI VTuber", "category": "Real-Time LLM", "category_en": "Real-Time LLM", "brief": "端到端实时 LLM 系统：SimpleTool 8 头并行解码消除自回归瓶颈 + Open LLM VTuber 生产级实时直播应用。基于 RT-Qwen3-4B-AWQ，消费级 GPU 即可运行。从推理加速到多模态直播的完整技术栈。", "brief_en": "An end-to-end real-time LLM system: SimpleTool 8-head parallel decoding eliminates the autoregressive bottleneck + Open LLM VTuber production-grade live streaming. Built on RT-Qwen3-4B-AWQ, runs on consumer GPUs. Complete tech stack from inference acceleration to multimodal live streaming.", "media_type": "image", "video_path": null, "video_left_path": null, "video_left_label": null, "video_left_label_en": null, "video_right_path": null, "video_right_label": null, "video_right_label_en": null, "poster_path": "/media/simpletool.jpg", "code_path": "/code/simpletool.zip", "code_label": "下载代码（含 SimpleTool + VTuber 桥接）", "code_label_en": "Download Code (SimpleTool + VTuber Bridge)", "results_path": null, "results_label": null, "results_label_en": null, "gallery": "[{\"type\": \"image\", \"path\": \"/media/simpletool.jpg\", \"label\": \"运行在 Terraria 上面的效果\"}, {\"type\": \"image\", \"path\": \"/media/rrllm_app.jpg\", \"label\": \"运行在 VTuber 上面的效果\"}]", "github_url": "https://github.com/jokeringothem-cmyk/rrllm-", "bg_color": "bg-white", "sort_order": 2, "id": 3, "highlights": [{"content": "SimpleTool 核心：8 头并行解码——Content + Function + 6 Argument 头在 vLLM 上同时解码，消除工具调用的自回归串行瓶颈", "content_en": "SimpleTool Core: 8-head parallel decoding — Content + Function + 6 Argument heads decode simultaneously on vLLM, eliminating the autoregressive serial bottleneck for tool calls", "sort_order": 0, "id": 13, "project_id": 3}, {"content": "RT-Qwen3-4B-AWQ 骨干：4B 量化模型，消费级 GPU，多工具协调（确认 4B 会坍缩为单工具，8B+ 才稳定多工具）", "content_en": "RT-Qwen3-4B-AWQ Backbone: 4B quantized model on consumer GPUs; multi-tool coordination (confirmed 4B collapses to single tool; 8B+ needed for stable multi-tool use)", "sort_order": 1, "id": 14, "project_id": 3}, {"content": "vLLM continuous batching + PagedAttention 高吞吐推理", "content_en": "vLLM continuous batching + PagedAttention for high-throughput inference", "sort_order": 2, "id": 15, "project_id": 3}, {"content": "VTuber 应用层：实时 LLM 驱动对话 + Live2D/VRM 面部表情控制 + 语音合成 + 屏幕视觉特效", "content_en": "VTuber Application Layer: real-time LLM-driven dialogue + Live2D/VRM facial expression control + TTS + on-screen visual effects", "sort_order": 3, "id": 16, "project_id": 3}, {"content": "多工具实时编排：搜索、记忆、表情动画、语音合成——并行头一次解码所有槽位，直播零延迟", "content_en": "Multi-Tool Real-Time Orchestration: search, memory, expression animation, TTS — parallel heads decode all slots in one pass for zero-latency live streaming", "sort_order": 4, "id": 17, "project_id": 3}, {"content": "持久记忆系统：观众交互历史，跨场次个性化直播体验", "content_en": "Persistent Memory System: audience interaction history for personalized cross-session live streaming experiences", "sort_order": 5, "id": 18, "project_id": 3}], "tags": [], "created_at": "2026-06-19T08:04:04", "updated_at": "2026-06-19T08:04:04"}, {"slug": "air-planner", "title": "AIR-Planner", "title_en": "AIR-Planner", "subtitle": "多智能体强化学习 + MPC · RACER 分布式集群协同探索 · ROS1→ROS2 桥接", "subtitle_en": "Multi-Agent RL + MPC · RACER Distributed Swarm Exploration · ROS1→ROS2 Bridge", "category": "Aerial Autonomy", "category_en": "Aerial Autonomy", "brief": "基于 MAPPO/MAPPG 多智能体强化学习与 MPC 的自主无人机航迹规划系统。CNN+GRU 循环策略网络 + PopArt 自适应值归一化，ACADO 最优控制 + qpOASES 实时轨迹优化。引入 RACER 算法实现 swarm_exploration 分布式多机协同探索，自研 ROS1→ROS2 跨版本桥接层打通新旧生态。", "brief_en": "An autonomous UAV trajectory planning system combining MAPPO/MAPPG multi-agent reinforcement learning with MPC. CNN+GRU recurrent policy networks with PopArt adaptive value normalization; ACADO optimal control + qpOASES real-time trajectory optimization. Introduces the RACER algorithm for distributed swarm exploration with a custom ROS1→ROS2 bridge.", "media_type": "video", "video_path": "/media/air_planner.mp4", "video_left_path": null, "video_left_label": null, "video_left_label_en": null, "video_right_path": null, "video_right_label": null, "video_right_label_en": null, "poster_path": null, "code_path": "/code/air-planner.zip", "code_label": null, "code_label_en": null, "results_path": null, "results_label": null, "results_label_en": null, "gallery": "[{\"type\": \"video\", \"path\": \"/media/air_planner_racer.mp4\", \"label\": \"RACER 分布式集群协同探索\"}]", "github_url": "https://github.com/jokeringothem-cmyk/air-planner", "bg_color": "bg-[#f5f5f7]", "sort_order": 3, "id": 4, "highlights": [{"content": "MAPPO/MAPPG 多智能体策略：CNN+GRU 循环架构，PopArt 自适应值归一化保证多智能体训练稳定收敛", "content_en": "MAPPO/MAPPG Multi-Agent Policy: CNN+GRU recurrent architecture with PopArt adaptive value normalization for stable multi-agent training convergence", "sort_order": 0, "id": 19, "project_id": 4}, {"content": "RACER 分布式集群算法：swarm_exploration 多机协同探索，动态任务分配与信息共享，实现多无人机分布式覆盖搜索", "content_en": "RACER Distributed Swarm Algorithm: swarm_exploration multi-UAV cooperative search with dynamic task assignment and information sharing for distributed coverage", "sort_order": 1, "id": 20, "project_id": 4}, {"content": "ROS1→ROS2 跨版本桥接：自研桥接层兼容 ROS1 遗留节点与 ROS2 新生态，打通仿真到真机全链路", "content_en": "ROS1→ROS2 Cross-Version Bridge: custom bridge layer compatible with ROS1 legacy nodes and ROS2 ecosystem, connecting simulation to real hardware end-to-end", "sort_order": 2, "id": 21, "project_id": 4}, {"content": "MPC 轨迹优化：ACADO 自动微分生成最优控制代码 + qpOASES 二次规划实时求解，保证动力学可行性", "content_en": "MPC Trajectory Optimization: ACADO auto-differentiation generates optimal control code + qpOASES real-time quadratic programming for dynamically feasible trajectories", "sort_order": 3, "id": 22, "project_id": 4}, {"content": "RL+MPC 混合架构：强化学习负责高层战略决策，模型预测控制保证底层安全约束与实时响应", "content_en": "RL+MPC Hybrid Architecture: reinforcement learning handles high-level strategic decisions; MPC guarantees low-level safety constraints and real-time response", "sort_order": 4, "id": 23, "project_id": 4}], "tags": [], "created_at": "2026-06-19T08:04:04", "updated_at": "2026-06-19T08:04:04"}, {"slug": "research-assistant", "title": "Research Assistant", "title_en": "Research Assistant", "subtitle": "16 Agent · LangGraph 多智能体 · 学术研究全流程", "subtitle_en": "16 Agents · LangGraph Multi-Agent · Full Academic Research Pipeline", "category": "Multi-Agent Systems", "category_en": "Multi-Agent Systems", "brief": "综合多智能体学术研究系统。LangGraph StateGraph 协调 16 个专业智能体，星形拓扑。Chainlit + CLI 双界面，PostgresSaver 检查点，PPT-Master 幻灯片生成，AGENTREVIEW+REBUTTALAGENT 双阶段审稿。", "brief_en": "A comprehensive multi-agent academic research system. LangGraph StateGraph orchestrates 16 specialized agents in a star topology. Chainlit + CLI dual interfaces, PostgresSaver checkpointing, PPT-Master slide generation, AGENTREVIEW+REBUTTALAGENT two-phase peer review.", "media_type": "video", "video_path": "/media/research_assistant.mp4", "video_left_path": null, "video_left_label": null, "video_left_label_en": null, "video_right_path": null, "video_right_label": null, "video_right_label_en": null, "poster_path": null, "code_path": "/code/research-assistant.zip", "code_label": null, "code_label_en": null, "results_path": null, "results_label": null, "results_label_en": null, "gallery": null, "github_url": "https://github.com/jokeringothem-cmyk/research-assistant-", "bg_color": "bg-white", "sort_order": 4, "id": 5, "highlights": [{"content": "16 个专业智能体：文献检索、论文分析、代码生成、实验设计、写作、审稿、驳斥等——星形拓扑协作", "content_en": "16 Specialized Agents: literature retrieval, paper analysis, code generation, experiment design, writing, review, rebuttal — star-topology collaboration", "sort_order": 0, "id": 24, "project_id": 5}, {"content": "LangGraph StateGraph 编排 + PostgresSaver 持久化检查点（SQLite 本地回退）", "content_en": "LangGraph StateGraph orchestration + PostgresSaver persistent checkpointing (SQLite local fallback)", "sort_order": 1, "id": 25, "project_id": 5}, {"content": "Chainlit + CLI 双界面：Web 交互式研究 + 命令行批处理自动化", "content_en": "Chainlit + CLI Dual Interface: interactive web-based research + command-line batch automation", "sort_order": 2, "id": 26, "project_id": 5}, {"content": "PPT-Master 混合幻灯片：从研究成果自动生成学术演示文稿", "content_en": "PPT-Master Hybrid Slides: auto-generates academic presentations from research outputs", "sort_order": 3, "id": 27, "project_id": 5}, {"content": "AGENTREVIEW + REBUTTALAGENT：双阶段学术审稿模拟——审稿后生成驳斥回应", "content_en": "AGENTREVIEW + REBUTTALAGENT: two-phase academic peer review simulation — review then generate rebuttal responses", "sort_order": 4, "id": 28, "project_id": 5}, {"content": "LangSmith 全程追踪与监控", "content_en": "LangSmith end-to-end tracing and monitoring", "sort_order": 5, "id": 29, "project_id": 5}], "tags": [], "created_at": "2026-06-19T08:04:04", "updated_at": "2026-06-19T08:04:04"}, {"slug": "fint", "title": "Tunnel Searcher", "title_en": "Tunnel Searcher", "subtitle": "狭窄隧道自主飞行 · EDF 距离场 · B 样条轨迹优化 · FastLIO 定位", "subtitle_en": "Narrow Tunnel Autonomous Flight · EDF Distance Field · B-Spline Trajectory Optimization · FastLIO Localization", "category": "Autonomous Flight", "category_en": "Autonomous Flight", "brief": "首个能在直径仅 0.5m 真实隧道中全方向自主飞行的四旋翼系统。EDF 欧式距离场实时建图，霍夫变换 + CNN 检测截面形状，一维动力学 A* 降维搜索，B 样条多目标轨迹优化。FastLIO 紧耦合 LiDAR-IMU 里程计提供无 GPS 定位，标注数据集训练神经网络实现感知缺陷在线检测。", "brief_en": "The first quadrotor system capable of omnidirectional autonomous flight in real tunnels as narrow as 0.5 m in diameter. EDF Euclidean distance field real-time mapping, Hough transform + CNN cross-section detection, 1D kinodynamic A* reduced-dimensional search, B-spline multi-objective trajectory optimization. FastLIO tightly-coupled LiDAR-IMU odometry for GPS-denied localization; annotated dataset trains a neural network for online perception defect detection.", "media_type": "video", "video_path": "/media/fint_video.mp4", "video_left_path": null, "video_left_label": null, "video_left_label_en": null, "video_right_path": null, "video_right_label": null, "video_right_label_en": null, "poster_path": "/media/fint_detail.jpg", "code_path": "/code/fint.zip", "code_label": null, "code_label_en": null, "results_path": null, "results_label": null, "results_label_en": null, "gallery": "[{\"type\": \"image\", \"path\": \"/media/fint_detail.jpg\", \"label\": \"Tunnel Searcher 系统架构与硬件平台\"}]", "github_url": "https://github.com/jokeringothem-cmyk/fint-searcher", "bg_color": "bg-[#f5f5f7]", "sort_order": 5, "id": 6, "highlights": [{"content": "首次实现四旋翼在 0.5m 直径真实狭窄隧道内的任意方向自主穿行", "content_en": "First-ever autonomous omnidirectional quadrotor flight through real narrow tunnels as small as 0.5 m in diameter", "sort_order": 0, "id": 30, "project_id": 6}, {"content": "EDF 距离场建图 + 霍夫圆/矩形检测 + CNN 形状分类器——实时感知隧道截面几何结构", "content_en": "EDF distance field mapping + Hough circle/rectangle detection + CNN shape classifier — real-time tunnel cross-section geometry perception", "sort_order": 1, "id": 31, "project_id": 6}, {"content": "一维动力学 A* 搜索：将 3D 隧道规划降维为沿中心线的位置-速度二维状态空间搜索，生成动力学可行初解", "content_en": "1D Kinodynamic A* Search: reduces 3D tunnel planning to 2D position-velocity state-space search along the centerline, producing a kinodynamically feasible initial solution", "sort_order": 2, "id": 32, "project_id": 6}, {"content": "B 样条多目标轨迹优化：NLopt 优化控制点，联合考虑平滑性、障碍物距离、视觉光流质量与气流扰动抑制", "content_en": "B-Spline Multi-Objective Trajectory Optimization: NLopt optimizes control points jointly considering smoothness, obstacle distance, visual optical flow quality, and airflow disturbance rejection", "sort_order": 3, "id": 33, "project_id": 6}, {"content": "光流 + 气流扰动联合建模：将视觉质量与扰动纳入轨迹优化代价函数而非后处理，实现感知-规划闭环", "content_en": "Optical Flow + Airflow Disturbance Joint Modeling: integrates visual quality and disturbance into the trajectory optimization cost function rather than post-processing, closing the perception-planning loop", "sort_order": 4, "id": 34, "project_id": 6}, {"content": "FastLIO 紧耦合 LiDAR-IMU 里程计：作为前端定位观测模块，提供高频率低延迟的无人机位姿估计，支撑隧道无 GPS 自主飞行", "content_en": "FastLIO Tightly-Coupled LiDAR-IMU Odometry: front-end localization module providing high-frequency low-latency pose estimation for GPS-denied tunnel flight", "sort_order": 5, "id": 35, "project_id": 6}, {"content": "感知缺陷在线检测：人工标注感知失效样本构建训练集 → 训练神经网络分类器识别缺陷位置 → 在线推理检测视觉算法输出异常，触发降级恢复策略确保飞行安全", "content_en": "Perception Defect Online Detection: manually annotate perception failure samples → train neural network classifier to identify defect locations → online inference detects visual algorithm output anomalies, triggering degraded recovery strategies to ensure flight safety", "sort_order": 6, "id": 36, "project_id": 6}, {"content": "完整 ROS 仿真生态：SO3 控制、VINS-Multi 多相机状态估计、隧道入口 Marker 检测、RViz 可视化", "content_en": "Complete ROS Simulation Ecosystem: SO3 control, VINS-Multi multi-camera state estimation, tunnel entrance marker detection, RViz visualization", "sort_order": 7, "id": 37, "project_id": 6}], "tags": [], "created_at": "2026-06-19T08:04:04", "updated_at": "2026-06-19T08:04:04"}, {"slug": "omni-control", "title": "Omni Swarm", "title_en": "Omni Swarm", "subtitle": "全驱动倾转旋翼 · PX4 飞控 · 控制分配 · 集群预留", "subtitle_en": "Fully-Actuated Tiltrotor · PX4 Flight Control · Control Allocation · Swarm Reserve", "category": "Flight Control Systems", "category_en": "Flight Control Systems", "brief": "基于 PX4 飞控框架的全驱动倾转旋翼无人机控制模块。定制角速度 PID + 解析推力分配算法，四个独立倾转舵机让无人机在悬停时也可产生水平力，实现真正全向运动。预留 swarm_bridge 集群通讯架构。", "brief_en": "A fully-actuated tiltrotor UAV control module built on the PX4 flight control framework. Custom angular rate PID + analytical thrust allocation algorithm; four independent tilt servos enable horizontal force generation even while hovering, achieving true omnidirectional motion. swarm_bridge cluster communication architecture reserved for future swarm expansion.", "media_type": "image", "video_path": null, "video_left_path": null, "video_left_label": null, "video_left_label_en": null, "video_right_path": null, "video_right_label": null, "video_right_label_en": null, "poster_path": "/media/omni_control.jpg", "code_path": "/code/omni-control.zip", "code_label": null, "code_label_en": null, "results_path": null, "results_label": null, "results_label_en": null, "gallery": null, "github_url": "https://github.com/jokeringothem-cmyk/omni-swarm-", "bg_color": "bg-white", "sort_order": 6, "id": 7, "highlights": [{"content": "全驱动控制分配：解析公式将期望三轴力与力矩实时映射到四个倾转舵机 + 四个电机，突破传统四旋翼欠驱动限制", "content_en": "Fully-Actuated Control Allocation: analytical formulas map desired 3-axis forces and torques in real-time to four tilt servos + four motors, breaking through the under-actuated limitation of conventional quadrotors", "sort_order": 0, "id": 38, "project_id": 7}, {"content": "PX4 原生模块：uORB 消息总线集成，订阅姿态/角速度/遥控器输入，发布舵机/电机输出，深度嵌入 PX4 生态", "content_en": "PX4 Native Module: uORB message bus integration — subscribes to attitude/angular rate/RC input, publishes servo/motor output — deeply embedded in the PX4 ecosystem", "sort_order": 1, "id": 39, "project_id": 7}, {"content": "SITL 仿真支持：提供完整 Gazebo SDF 模型 + ROMFS 启动脚本，可软件在环仿真验证全驱动控制逻辑", "content_en": "SITL Simulation Support: complete Gazebo SDF model + ROMFS startup scripts for software-in-the-loop validation of fully-actuated control logic", "sort_order": 2, "id": 40, "project_id": 7}, {"content": "角速度 PID 控制：定制内环控制器，参数可调，适配倾转旋翼独特动力学特性", "content_en": "Angular Rate PID Control: custom inner-loop controller with tunable parameters adapted to the unique tiltrotor dynamics", "sort_order": 3, "id": 41, "project_id": 7}, {"content": "集群架构预留：swarm_bridge 模块定义 swarm_state 消息（模块 ID、相对位置、组合状态），支持未来分布式集群扩展", "content_en": "Swarm Architecture Reserved: swarm_bridge module defines swarm_state messages (module ID, relative position, formation state) for future distributed swarm expansion", "sort_order": 4, "id": 42, "project_id": 7}], "tags": [], "created_at": "2026-06-19T08:04:04", "updated_at": "2026-06-19T08:04:04"}]
+[
+  {
+    "slug": "javis",
+    "title": "Javis",
+    "title_en": "Javis",
+    "subtitle": "连续视频理解 · 端侧推理",
+    "subtitle_en": "Streaming video understanding on device",
+    "category": "Streaming Vision",
+    "category_en": "Streaming Vision",
+    "brief": "面对持续变化的画面，助手什么时候该开口？Javis 用 Qwen3-VL-4B 处理摄像头视频，保留历史记录，让用户可以追问刚才发生的事。",
+    "brief_en": "When should an assistant speak up? Javis processes a live camera stream with Qwen3-VL-4B and keeps a history for follow-up questions.",
+    "media_type": "image",
+    "video_path": null,
+    "video_left_path": null,
+    "video_left_label": null,
+    "video_left_label_en": null,
+    "video_right_path": null,
+    "video_right_label": null,
+    "video_right_label_en": null,
+    "poster_path": "/media/javis.gif",
+    "code_path": null,
+    "code_label": null,
+    "code_label_en": null,
+    "results_path": null,
+    "results_label": null,
+    "results_label_en": null,
+    "gallery": null,
+    "github_url": null,
+    "bg_color": "bg-white",
+    "sort_order": 0,
+    "id": 11,
+    "highlights": [
+      {
+        "id": 1100,
+        "project_id": 11,
+        "sort_order": 0,
+        "content": "视觉压缩：用参考帧和运动残差表示连续画面。",
+        "content_en": "Visual compression: represent changes with reference frames and motion residuals."
+      },
+      {
+        "id": 1101,
+        "project_id": 11,
+        "sort_order": 1,
+        "content": "交互时机：单独训练 390 万参数的三动作决策头。",
+        "content_en": "Timing: a separate 3.9M-parameter head chooses among three actions."
+      },
+      {
+        "id": 1102,
+        "project_id": 11,
+        "sort_order": 2,
+        "content": "本地评测：在 75 道 SVI-Bench 题目上分别评估回答内容和响应时机。",
+        "content_en": "Local evaluation: examine answer quality and timing across 75 SVI-Bench questions."
+      }
+    ],
+    "tags": [],
+    "created_at": "2026-12-29",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "slug": "dabai",
+    "title": "Dabai",
+    "title_en": "Dabai",
+    "subtitle": "横放螺丝抓取与插入 · MuJoCo",
+    "subtitle_en": "Screw pickup and insertion in MuJoCo",
+    "category": "Robot Manipulation",
+    "category_en": "Robot Manipulation",
+    "brief": "螺丝平躺在桌上，夹爪需要先夹起它，在空中转正，再对准位置随机变化的螺母插入。双视角视频同步展示夹爪动作和腕部相机画面。",
+    "brief_en": "The gripper picks up a screw lying on a table, turns it upright and inserts it into a randomly positioned nut. Watch the motion alongside the synchronized wrist camera.",
+    "media_type": "video",
+    "video_path": "/media/dabai.mp4",
+    "video_left_path": null,
+    "video_left_label": null,
+    "video_left_label_en": null,
+    "video_right_path": null,
+    "video_right_label": null,
+    "video_right_label_en": null,
+    "poster_path": null,
+    "code_path": null,
+    "code_label": null,
+    "code_label_en": null,
+    "results_path": null,
+    "results_label": null,
+    "results_label_en": null,
+    "gallery": null,
+    "github_url": null,
+    "bg_color": "bg-[#f5f5f7]",
+    "sort_order": 1,
+    "id": 12,
+    "highlights": [
+      {
+        "id": 1200,
+        "project_id": 12,
+        "sort_order": 0,
+        "content": "接触物理：两指靠摩擦夹住螺丝，全程无固定绑定。",
+        "content_en": "Contact physics: fingertip friction holds the screw throughout the lift."
+      },
+      {
+        "id": 1201,
+        "project_id": 12,
+        "sort_order": 1,
+        "content": "数据采集：2,000 条通过检查的成功轨迹，共 1,071,151 帧。",
+        "content_en": "Data collection: 2,000 validated successful trajectories spanning 1,071,151 frames."
+      },
+      {
+        "id": 1202,
+        "project_id": 12,
+        "sort_order": 2,
+        "content": "任务边界：插入后松爪撤回，仿真不包含螺纹旋紧。",
+        "content_en": "Task scope: the gripper releases and retracts after insertion. Thread tightening is outside the simulation."
+      }
+    ],
+    "tags": [],
+    "created_at": "2026-12-29",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "slug": "wishnav",
+    "title": "WISHNAV",
+    "title_en": "WISHNAV",
+    "subtitle": "目标搜索与接近 · MuJoCo",
+    "subtitle_en": "Object search and approach in MuJoCo",
+    "category": "Semantic Navigation",
+    "category_en": "Semantic Navigation",
+    "brief": "目标还没出现在视野里，小车该去哪里找？WISHNAV 选择下一个观察位置，发现目标后再引导小车靠近。",
+    "brief_en": "Where should a robot look when its target is out of sight? WISHNAV selects the next viewpoint and guides the robot closer once it spots the object.",
+    "media_type": "image",
+    "video_path": null,
+    "video_left_path": null,
+    "video_left_label": null,
+    "video_left_label_en": null,
+    "video_right_path": null,
+    "video_right_label": null,
+    "video_right_label_en": null,
+    "poster_path": "/media/wishnav.gif",
+    "code_path": null,
+    "code_label": null,
+    "code_label_en": null,
+    "results_path": null,
+    "results_label": null,
+    "results_label_en": null,
+    "gallery": null,
+    "github_url": null,
+    "bg_color": "bg-white",
+    "sort_order": 2,
+    "id": 13,
+    "highlights": [
+      {
+        "id": 1300,
+        "project_id": 13,
+        "sort_order": 0,
+        "content": "主动搜索：根据信息增益选择观察位置。",
+        "content_en": "Active search: select viewpoints using information gain."
+      },
+      {
+        "id": 1301,
+        "project_id": 13,
+        "sort_order": 1,
+        "content": "失败恢复：搜索或接近受阻时重新选择行动。",
+        "content_en": "Recovery: choose another action when search or approach stalls."
+      },
+      {
+        "id": 1302,
+        "project_id": 13,
+        "sort_order": 2,
+        "content": "分层控制：底层控制器负责规划、避障和运动控制。",
+        "content_en": "Control: the base controller handles path planning, obstacle avoidance and motion."
+      }
+    ],
+    "tags": [],
+    "created_at": "2026-12-29",
+    "updated_at": "2026-12-29"
+  },
+  {
+    "slug": "np3o",
+    "title": "NP3O",
+    "title_en": "NP3O",
+    "subtitle": "Barlow Twins 对比学习 · Cost-Constrained PPO · 四条腿机器人运动",
+    "subtitle_en": "Barlow Twins Contrastive Learning · Cost-Constrained PPO · Quadrupedal Locomotion",
+    "category": "Reinforcement Learning",
+    "category_en": "Reinforcement Learning",
+    "brief": "基于 Barlow Twins 对比学习的下一代 PPO 变体。以 1600 轮训练超越原作者 10000 轮基线——总奖励、基座高度稳定性、运动跟踪精度全面胜出。无需特权信息蒸馏，时不变表征学习让策略在真实地形上更鲁棒。",
+    "brief_en": "A next-generation PPO variant powered by Barlow Twins contrastive learning. Surpasses the original 10,000-iteration baseline at just 1,600 iterations — winning on total reward, base height stability, and motion tracking accuracy. Time-invariant representation learning eliminates the need for privileged information distillation, making policies more robust on real terrains.",
+    "media_type": "dual-video",
+    "video_path": null,
+    "video_left_path": "/media/np3o_mymodel_1600iter.mp4",
+    "video_left_label": "NP3O · 1600 轮",
+    "video_left_label_en": "NP3O · 1,600 Iterations",
+    "video_right_path": "/media/go2_walking.mp4",
+    "video_right_label": "NP3O · 10000 轮 Benchmark",
+    "video_right_label_en": "NP3O · 10,000 Iter Benchmark",
+    "poster_path": null,
+    "code_path": "/code/np3o.zip",
+    "code_label": null,
+    "code_label_en": null,
+    "results_path": null,
+    "results_label": null,
+    "results_label_en": null,
+    "gallery": null,
+    "github_url": "https://github.com/jokeringothem-cmyk/np3o",
+    "bg_color": "bg-[#f5f5f7]",
+    "sort_order": 3,
+    "id": 1,
+    "highlights": [
+      {
+        "content": "Barlow Twins 损失函数对比过去与未来 5 帧本体感知窗口——无需特权信息即可学习时不变表征",
+        "content_en": "Barlow Twins loss over past/future 5-frame proprioceptive windows — learns time-invariant representations without privileged information",
+        "sort_order": 0,
+        "id": 1,
+        "project_id": 1
+      },
+      {
+        "content": "Cost-Constrained PPO：3 项安全约束（关节限位/力矩/速度），Softplus 成本 critic，k 值退火课程",
+        "content_en": "Cost-Constrained PPO: 3 safety constraints (joint limits/torque/velocity), Softplus cost critic, k-value annealing curriculum",
+        "sort_order": 1,
+        "id": 2,
+        "project_id": 1
+      },
+      {
+        "content": "速度预测辅助头：MSE(z_vel, priv_vel)——编码器从历史状态预测机器人速度",
+        "content_en": "Velocity prediction auxiliary head: MSE(z_vel, priv_vel) — encoder predicts robot velocity from historical states",
+        "sort_order": 2,
+        "id": 3,
+        "project_id": 1
+      },
+      {
+        "content": "10+ Actor 变体探索：VQ-VAE、Beta-VAE、Masked AE、SimSiam、MoE(8 experts)、Transformer+Barlow、RNN+Lipschitz",
+        "content_en": "10+ Actor variants explored: VQ-VAE, Beta-VAE, Masked AE, SimSiam, MoE (8 experts), Transformer+Barlow, RNN+Lipschitz",
+        "sort_order": 3,
+        "id": 4,
+        "project_id": 1
+      },
+      {
+        "content": "H100 部署：4096 环境 × 24 步/rollout，graphics_device_id=-1 绕过图形栈",
+        "content_en": "H100 deployment: 4096 environments × 24 steps/rollout, graphics_device_id=-1 bypasses graphics stack",
+        "sort_order": 4,
+        "id": 5,
+        "project_id": 1
+      },
+      {
+        "content": "model_1600 全面优于 author_10000：总奖励 0.058→0.056，基座高度 0.31→0.27m，跟踪误差 0.191→0.244",
+        "content_en": "model_1600 comprehensively outperforms author_10000: total reward 0.058→0.056, base height 0.31→0.27m, tracking error 0.191→0.244",
+        "sort_order": 5,
+        "id": 6,
+        "project_id": 1
+      }
+    ],
+    "tags": [],
+    "created_at": "2026-06-19T08:04:04",
+    "updated_at": "2026-06-19T08:04:04"
+  },
+  {
+    "slug": "apexnav",
+    "title": "Open Nav",
+    "title_en": "Open Nav",
+    "subtitle": "零样本视觉语言导航 · 4 模型并行感知 · LLM 语义先验 · 室内仿真 + 户外第一人称",
+    "subtitle_en": "Zero-Shot Vision-Language Navigation · 4-Model Parallel Perception · LLM Semantic Priors · Indoor Sim + Outdoor First-Person",
+    "category": "Visual Navigation",
+    "category_en": "Visual Navigation",
+    "brief": "零样本视觉语言导航系统：LLM 生成物体语义先验（共现关系、空间分区概率），GroundingDINO + YOLOv7 + SAM + BLIP2 四模型并行感知。8 种室内仿真 + 户外城市 3D 第一人称实时物体搜索，无需环境特定训练即可部署。",
+    "brief_en": "Zero-shot vision-language navigation: LLM generates object semantic priors (co-occurrence, spatial zone probabilities); GroundingDINO + YOLOv7 + SAM + BLIP2 run parallel perception. Validated across 8 indoor simulation scenes and extended to outdoor urban 3D first-person real-time search — deploys without environment-specific training.",
+    "media_type": "video",
+    "video_path": "/media/apexnav.mp4",
+    "video_left_path": null,
+    "video_left_label": null,
+    "video_left_label_en": null,
+    "video_right_path": null,
+    "video_right_label": null,
+    "video_right_label_en": null,
+    "poster_path": null,
+    "code_path": "/code/apexnav.zip",
+    "code_label": null,
+    "code_label_en": null,
+    "results_path": "/media/apexnav_results.json",
+    "results_label": "Benchmark 结果 (JSON)",
+    "results_label_en": "Benchmark Results (JSON)",
+    "gallery": "[{\"type\": \"video\", \"path\": \"/media/apex.basis.glb_0.mp4\", \"label\": \"室内仿真场景 A\"}, {\"type\": \"video\", \"path\": \"/media/apex.basis.glb_1.mp4\", \"label\": \"室内仿真场景 B\"}, {\"type\": \"video\", \"path\": \"/media/apex.basis.glb_2.mp4\", \"label\": \"室内仿真场景 C\"}, {\"type\": \"video\", \"path\": \"/media/apex.basis.glb_3.mp4\", \"label\": \"室内仿真场景 D\"}, {\"type\": \"video\", \"path\": \"/media/apex.basis.glb_4.mp4\", \"label\": \"室内仿真场景 E\"}, {\"type\": \"video\", \"path\": \"/media/apex.basis.glb_5.mp4\", \"label\": \"室内仿真场景 F\"}, {\"type\": \"video\", \"path\": \"/media/apex.basis.glb_6.mp4\", \"label\": \"室内仿真场景 G\"}, {\"type\": \"video\", \"path\": \"/media/apex.basis.glb_7.mp4\", \"label\": \"室内仿真场景 H\"}, {\"type\": \"video\", \"path\": \"/media/3d_urban_simulation.mp4\", \"label\": \"户外城市 3D 第一人称物体搜索\"}]",
+    "github_url": "https://github.com/jokeringothem-cmyk/open-nav",
+    "bg_color": "bg-white",
+    "sort_order": 4,
+    "id": 2,
+    "highlights": [
+      {
+        "content": "零样本视觉语言导航系统：LLM 生成物体语义先验（共现关系、空间分区概率），GroundingDINO + YOLOv7 + SAM + BLIP2 四模型并行感知。8 种室内仿真 + 户外城市 3D 第一人称实时物体搜索，无需环境特定训练即可部署。",
+        "content_en": "Zero-shot vision-language navigation: LLM generates object semantic priors (co-occurrence, spatial zone probabilities); GroundingDINO + YOLOv7 + SAM + BLIP2 run parallel perception. Validated across 8 indoor simulation scenes and extended to outdoor urban 3D first-person real-time search — deploys without environment-specific training.",
+        "sort_order": 0,
+        "id": 7,
+        "project_id": 2
+      },
+      {
+        "content": "4 模型并行感知：GroundingDINO + YOLOv7（检测）、SAM（分割）、BLIP2（开放词汇场景描述）——每帧并行推理",
+        "content_en": "4-Model Parallel Perception: GroundingDINO + YOLOv7 (detection), SAM (segmentation), BLIP2 (open-vocabulary scene description) — parallel inference per frame",
+        "sort_order": 1,
+        "id": 8,
+        "project_id": 2
+      },
+      {
+        "content": "语义前沿地图：3D 体素投影 + 语义标签，前沿探索由 LLM 空间先验引导",
+        "content_en": "Semantic Frontier Map: 3D voxel projection + semantic labels, frontier exploration guided by LLM spatial priors",
+        "sort_order": 2,
+        "id": 9,
+        "project_id": 2
+      },
+      {
+        "content": "TSP 自适应探索：语义前沿上的旅行商问题规划；区域感知策略动态调整搜索行为",
+        "content_en": "TSP Adaptive Exploration: traveling-salesman planning on semantic frontiers; zone-aware strategy dynamically adjusts search behavior",
+        "sort_order": 3,
+        "id": 10,
+        "project_id": 2
+      },
+      {
+        "content": "8 种室内仿真场景全面评测：不同房间布局、物体配置、光照条件下的零样本导航表现",
+        "content_en": "Evaluated across 8 indoor simulation scenes: varied room layouts, object configurations, and lighting conditions",
+        "sort_order": 4,
+        "id": 11,
+        "project_id": 2
+      },
+      {
+        "content": "户外第一人称城市搜索：3D 城市场景中第一人称相机实时导航，BLIP2 开放词汇场景查询，动态区域语义标签",
+        "content_en": "Outdoor first-person urban search: real-time navigation with first-person camera in 3D city scenes, BLIP2 open-vocabulary queries, dynamic zone semantic labeling",
+        "sort_order": 5,
+        "id": 12,
+        "project_id": 2
+      }
+    ],
+    "tags": [],
+    "created_at": "2026-06-19T08:04:04",
+    "updated_at": "2026-06-19T08:04:04"
+  },
+  {
+    "slug": "rrllm",
+    "title": "RRLLM",
+    "title_en": "RRLLM",
+    "subtitle": "The Real Real-Time LLM · 8 头并行解码 · vLLM 推理 · AI 虚拟主播",
+    "subtitle_en": "The Real Real-Time LLM · 8-Head Parallel Decoding · vLLM Inference · AI VTuber",
+    "category": "Real-Time LLM",
+    "category_en": "Real-Time LLM",
+    "brief": "端到端实时 LLM 推理与直播系统。SimpleTool 8 头并行解码架构消除工具调用的自回归串行瓶颈，RT-Qwen3-4B-AWQ 量化模型在消费级 GPU 上实现低延迟推理。从推理加速到 VTuber 多模态直播的完整技术栈。",
+    "brief_en": "End-to-end real-time LLM inference and live streaming system. SimpleTool 8-head parallel decoding eliminates the autoregressive bottleneck for tool calls; RT-Qwen3-4B-AWQ quantized model achieves low-latency inference on consumer GPUs. Complete tech stack from inference acceleration to VTuber multimodal broadcasting.",
+    "media_type": "image",
+    "video_path": null,
+    "video_left_path": null,
+    "video_left_label": null,
+    "video_left_label_en": null,
+    "video_right_path": null,
+    "video_right_label": null,
+    "video_right_label_en": null,
+    "poster_path": "/media/simpletool.jpg",
+    "code_path": "/code/simpletool.zip",
+    "code_label": "下载代码（含 SimpleTool + VTuber 桥接）",
+    "code_label_en": "Download Code (SimpleTool + VTuber Bridge)",
+    "results_path": null,
+    "results_label": null,
+    "results_label_en": null,
+    "gallery": "[{\"type\": \"image\", \"path\": \"/media/simpletool.jpg\", \"label\": \"运行在 Terraria 上面的效果\"}, {\"type\": \"image\", \"path\": \"/media/rrllm_app.jpg\", \"label\": \"运行在 VTuber 上面的效果\"}]",
+    "github_url": "https://github.com/jokeringothem-cmyk/rrllm-",
+    "bg_color": "bg-[#f5f5f7]",
+    "sort_order": 5,
+    "id": 3,
+    "highlights": [
+      {
+        "content": "SimpleTool 核心：8 头并行解码——Content + Function + 6 Argument 头在 vLLM 上同时解码，消除工具调用的自回归串行瓶颈",
+        "content_en": "SimpleTool Core: 8-head parallel decoding — Content + Function + 6 Argument heads decode simultaneously on vLLM, eliminating the autoregressive serial bottleneck for tool calls",
+        "sort_order": 0,
+        "id": 13,
+        "project_id": 3
+      },
+      {
+        "content": "RT-Qwen3-4B-AWQ 骨干：4B 量化模型，消费级 GPU，多工具协调（确认 4B 会坍缩为单工具，8B+ 才稳定多工具）",
+        "content_en": "RT-Qwen3-4B-AWQ Backbone: 4B quantized model on consumer GPUs; multi-tool coordination (confirmed 4B collapses to single tool; 8B+ needed for stable multi-tool use)",
+        "sort_order": 1,
+        "id": 14,
+        "project_id": 3
+      },
+      {
+        "content": "vLLM continuous batching + PagedAttention 高吞吐推理",
+        "content_en": "vLLM continuous batching + PagedAttention for high-throughput inference",
+        "sort_order": 2,
+        "id": 15,
+        "project_id": 3
+      },
+      {
+        "content": "VTuber 应用层：实时 LLM 驱动对话 + Live2D/VRM 面部表情控制 + 语音合成 + 屏幕视觉特效",
+        "content_en": "VTuber Application Layer: real-time LLM-driven dialogue + Live2D/VRM facial expression control + TTS + on-screen visual effects",
+        "sort_order": 3,
+        "id": 16,
+        "project_id": 3
+      },
+      {
+        "content": "多工具实时编排：搜索、记忆、表情动画、语音合成——并行头一次解码所有槽位，直播零延迟",
+        "content_en": "Multi-Tool Real-Time Orchestration: search, memory, expression animation, TTS — parallel heads decode all slots in one pass for zero-latency live streaming",
+        "sort_order": 4,
+        "id": 17,
+        "project_id": 3
+      },
+      {
+        "content": "持久记忆系统：观众交互历史，跨场次个性化直播体验",
+        "content_en": "Persistent Memory System: audience interaction history for personalized cross-session live streaming experiences",
+        "sort_order": 5,
+        "id": 18,
+        "project_id": 3
+      }
+    ],
+    "tags": [],
+    "created_at": "2026-06-19T08:04:04",
+    "updated_at": "2026-06-19T08:04:04"
+  },
+  {
+    "slug": "air-planner",
+    "title": "AIR-Planner",
+    "title_en": "AIR-Planner",
+    "subtitle": "多智能体强化学习 + MPC · RACER 分布式集群协同探索 · ROS1→ROS2 桥接",
+    "subtitle_en": "Multi-Agent RL + MPC · RACER Distributed Swarm Exploration · ROS1→ROS2 Bridge",
+    "category": "Aerial Autonomy",
+    "category_en": "Aerial Autonomy",
+    "brief": "MAPPO/MAPPG 多智能体强化学习 + MPC 混合架构的自主无人机航迹规划系统。CNN+GRU 循环策略网络配合 PopArt 自适应值归一化实现多机稳定训练；ACADO + qpOASES 实时轨迹优化保证动力学可行性；RACER 算法实现分布式集群协同探索。",
+    "brief_en": "An autonomous UAV trajectory planning system combining MAPPO/MAPPG multi-agent RL with MPC. CNN+GRU recurrent policies with PopArt adaptive value normalization enable stable multi-agent training; ACADO + qpOASES real-time trajectory optimization ensures dynamic feasibility; RACER algorithm enables distributed swarm exploration.",
+    "media_type": "video",
+    "video_path": "/media/air_planner.mp4",
+    "video_left_path": null,
+    "video_left_label": null,
+    "video_left_label_en": null,
+    "video_right_path": null,
+    "video_right_label": null,
+    "video_right_label_en": null,
+    "poster_path": null,
+    "code_path": "/code/air-planner.zip",
+    "code_label": null,
+    "code_label_en": null,
+    "results_path": null,
+    "results_label": null,
+    "results_label_en": null,
+    "gallery": "[{\"type\": \"video\", \"path\": \"/media/air_planner_racer.mp4\", \"label\": \"RACER 分布式集群协同探索\"}]",
+    "github_url": "https://github.com/jokeringothem-cmyk/air-planner",
+    "bg_color": "bg-white",
+    "sort_order": 6,
+    "id": 4,
+    "highlights": [
+      {
+        "content": "MAPPO/MAPPG 多智能体策略：CNN+GRU 循环架构，PopArt 自适应值归一化保证多智能体训练稳定收敛",
+        "content_en": "MAPPO/MAPPG Multi-Agent Policy: CNN+GRU recurrent architecture with PopArt adaptive value normalization for stable multi-agent training convergence",
+        "sort_order": 0,
+        "id": 19,
+        "project_id": 4
+      },
+      {
+        "content": "RACER 分布式集群算法：swarm_exploration 多机协同探索，动态任务分配与信息共享，实现多无人机分布式覆盖搜索",
+        "content_en": "RACER Distributed Swarm Algorithm: swarm_exploration multi-UAV cooperative search with dynamic task assignment and information sharing for distributed coverage",
+        "sort_order": 1,
+        "id": 20,
+        "project_id": 4
+      },
+      {
+        "content": "ROS1→ROS2 跨版本桥接：自研桥接层兼容 ROS1 遗留节点与 ROS2 新生态，打通仿真到真机全链路",
+        "content_en": "ROS1→ROS2 Cross-Version Bridge: custom bridge layer compatible with ROS1 legacy nodes and ROS2 ecosystem, connecting simulation to real hardware end-to-end",
+        "sort_order": 2,
+        "id": 21,
+        "project_id": 4
+      },
+      {
+        "content": "MPC 轨迹优化：ACADO 自动微分生成最优控制代码 + qpOASES 二次规划实时求解，保证动力学可行性",
+        "content_en": "MPC Trajectory Optimization: ACADO auto-differentiation generates optimal control code + qpOASES real-time quadratic programming for dynamically feasible trajectories",
+        "sort_order": 3,
+        "id": 22,
+        "project_id": 4
+      },
+      {
+        "content": "RL+MPC 混合架构：强化学习负责高层战略决策，模型预测控制保证底层安全约束与实时响应",
+        "content_en": "RL+MPC Hybrid Architecture: reinforcement learning handles high-level strategic decisions; MPC guarantees low-level safety constraints and real-time response",
+        "sort_order": 4,
+        "id": 23,
+        "project_id": 4
+      }
+    ],
+    "tags": [],
+    "created_at": "2026-06-19T08:04:04",
+    "updated_at": "2026-06-19T08:04:04"
+  },
+  {
+    "slug": "robonaldo",
+    "title": "RoboNaldo",
+    "title_en": "RoboNaldo",
+    "subtitle": "Motion-Guided Curriculum RL · Unitree G1 29-DOF 人形机器人 · MuJoCo 仿真 · 全身运动控制",
+    "subtitle_en": "Motion-Guided Curriculum RL · Unitree G1 29-DOF Humanoid · MuJoCo Simulation · Whole-Body Motion Control",
+    "category": "Humanoid Robotics",
+    "category_en": "Humanoid Robotics",
+    "brief": "基于 Unitree G1 人形机器人（29 DOF）的全身运动控制策略。在 MuJoCo 中复现 motion-guided curriculum RL 训练框架，设计三阶段课程训练：Stage 1 纯动作跟踪学习踢球姿态；Stage 2 加入静态球踢射逐步引入任务 reward；Stage 3 动态球射门配合 adapt_motion_flag 和 jump_trigger。使用人类踢球动作捕捉数据重定向为 NPZ 作为 imitation target，在 body-frame（anchor frame）下设计 547 维观测（含 5 帧历史）和 29 维动作空间。Domain randomization 覆盖 6-DOF 速度扰动和 yaw 朝向扰动。在 MuJoCo 仿真中训练后达到 11 m/s 踢球速度。策略导出 ONNX 后通过 FSM 多策略状态机在真机 G1 上部署，实现行走、站立、踢球多技能切换。",
+    "brief_en": "Whole-body motion control policy for the Unitree G1 humanoid robot (29 DOF). Reproduced a motion-guided curriculum RL training framework in MuJoCo with three training stages: Stage 1 pure motion tracking to learn kick poses; Stage 2 static ball kicking with gradually introduced task rewards; Stage 3 dynamic ball shooting with adapt_motion_flag and jump_trigger. Human kick motion capture data is retargeted to NPZ format as imitation targets. A 547-dim observation (with 5-frame history) and 29-dim action space are designed in the body-frame (anchor frame). Domain randomization covers 6-DOF velocity perturbation and yaw perturbation. Achieved 11 m/s kicking speed in MuJoCo simulation. The policy is exported to ONNX and deployed on the real G1 robot through an FSM multi-policy state machine, enabling locomotion, standing, and kicking skill switching.",
+    "media_type": "dual-video",
+    "video_path": null,
+    "video_left_path": "/media/robonaldo_interface_v2.mp4",
+    "video_left_label": "MuJoCo 仿真 · 动态球射门",
+    "video_left_label_en": "MuJoCo Simulation · Dynamic Ball Shooting",
+    "video_right_path": "/media/robonaldo_sim.mp4",
+    "video_right_label": "G1 行走控制 · yaw 偏转修正",
+    "video_right_label_en": "G1 Locomotion · Yaw Drift Correction",
+    "poster_path": null,
+    "code_path": null,
+    "code_label": null,
+    "code_label_en": null,
+    "results_path": null,
+    "results_label": null,
+    "results_label_en": null,
+    "gallery": null,
+    "github_url": null,
+    "bg_color": "bg-[#f5f5f7]",
+    "sort_order": 7,
+    "id": 5,
+    "highlights": [
+      {
+        "content": "Motion-Guided Curriculum RL：三阶段课程训练——Stage 1 纯动作跟踪 (motion_weight=1.0, goal_weight=0.0) 学习踢球姿态；Stage 2 静态球踢射 (task_params_1/2) 逐步引入任务 reward；Stage 3 动态球射门 (task_params_3, goal_weight=1.0) 配合 adapt_motion_flag 和 jump_trigger",
+        "content_en": "Motion-Guided Curriculum RL: Three-stage curriculum training — Stage 1 pure motion tracking (motion_weight=1.0, goal_weight=0.0) for kick pose learning; Stage 2 static ball shooting (task_params_1/2) gradually introducing ball task reward; Stage 3 dynamic ball shooting (task_params_3, goal_weight=1.0) with adapt_motion_flag and jump_trigger",
+        "sort_order": 0,
+        "id": 50,
+        "project_id": 10
+      },
+      {
+        "content": "NPZ 动作重定向：人类踢球动作捕捉数据（612 帧 × 50Hz，30 bodies，29 joints）通过重定向 pipeline 转换为 G1 骨架可执行的参考动作，含 Isaac Lab BFS 与 MuJoCo DFS 关节顺序的双向映射表",
+        "content_en": "NPZ Motion Retargeting: Human kick motion capture data (612 frames × 50Hz, 30 bodies, 29 joints) converted via retargeting pipeline to G1-skeleton executable reference motions, with bidirectional index mapping between Isaac Lab BFS and MuJoCo DFS joint orders",
+        "sort_order": 1,
+        "id": 51,
+        "project_id": 10
+      },
+      {
+        "content": "547 维 Body-Frame 观测：在 pelvis/torso body frame 下设计观测，含参考关节位置/速度 (58)、anchor 相对位姿 (9)、5 帧历史基座角速度 (15)、5 帧历史关节状态 (290)、5 帧历史动作 (145)、5 帧历史球/目标位置 (30)",
+        "content_en": "547-dim Body-Frame Observation: Designed in pelvis/torso body frame — reference joint pos/vel (58), anchor relative pose (9), 5-frame history base ang vel (15), 5-frame history joint state (290), 5-frame history actions (145), 5-frame history ball/target position (30)",
+        "sort_order": 2,
+        "id": 52,
+        "project_id": 10
+      },
+      {
+        "content": "Jump Trigger 机制：通过相对运动分析预测球与锚点的碰撞时间，在接近踢球帧前自动跳帧，使策略从行走阶段直接跳转到最佳踢球姿态，获得完整的 4.9 秒踢球动作执行时间而非仅 5 帧",
+        "content_en": "Jump Trigger Mechanism: Predicts ball-anchor collision time via relative motion analysis, auto-jumps frames before the kick frame so the policy transitions from locomotion directly to the optimal kicking pose, gaining the full 4.9s kick motion instead of just 5 frames",
+        "sort_order": 3,
+        "id": 53,
+        "project_id": 10
+      },
+      {
+        "content": "BeyondMimic + RSL-RL PPO：在 Isaac Lab 中基于 BeyondMimic 框架和 RSL-RL PPO 算法训练，GPU 并行 4096 环境，奖励函数融合运动模仿（anchor/body pos/ori/vel）+ 任务目标（球接触/速度/方向）+ 正则化（动作平滑/足部滑动/自碰撞）",
+        "content_en": "BeyondMimic + RSL-RL PPO: Trained in Isaac Lab based on BeyondMimic framework and RSL-RL PPO algorithm, 4096 parallel GPU environments, reward function fusing motion imitation (anchor/body pos/ori/vel) + task goals (ball contact/velocity/direction) + regularization (action smoothness/foot slip/self-collision)",
+        "sort_order": 4,
+        "id": 54,
+        "project_id": 10
+      },
+      {
+        "content": "FSM 多策略状态机部署：ONNX 策略 + 8 状态 FSM（Passive/FixedPose/Loco/BeyondMimicMJ/FreeKick/StandUpMJ/Pinocchio），真机 G1 实现行走、站立、踢球多技能实时切换，Jetson 平台单线程 ONNX Runtime 推理",
+        "content_en": "FSM Multi-Policy State Machine Deployment: ONNX policies + 8-state FSM (Passive/FixedPose/Loco/BeyondMimicMJ/FreeKick/StandUpMJ/Pinocchio), real G1 robot achieves real-time skill switching among locomotion, standing, and kicking; single-threaded ONNX Runtime inference on Jetson",
+        "sort_order": 5,
+        "id": 55,
+        "project_id": 10
+      },
+      {
+        "content": "Domain Randomization：Stage 1→3 逐步扩大扰动范围——yaw 朝向 ±0.2→±1.0 rad，球初始位置 ±0.1→±1.0 m，球初始速度 0→±1.0 m/s，6-DOF 速度推力逐步增强，确保策略在真实环境扰动下的鲁棒性",
+        "content_en": "Domain Randomization: Gradually expanded perturbation ranges from Stage 1→3 — yaw ±0.2→±1.0 rad, ball init pos ±0.1→±1.0 m, ball init vel 0→±1.0 m/s, 6-DOF velocity push progressively strengthened, ensuring policy robustness under real-world disturbances",
+        "sort_order": 6,
+        "id": 56,
+        "project_id": 10
+      },
+      {
+        "content": "Yaw 偏转修正：通过相对四元数 q_rel = q_robot ⊗ q_motion0⁻¹ 提取纯偏航分量，构建 _init_to_world 旋转矩阵，将参考动作的 anchor 位姿对齐到机器人当前朝向，避免 ZYX 欧拉角在 pitch=±90° 时的奇异性耦合，确保机器人启动时不会因初始朝向偏差产生不必要的转向",
+        "content_en": "Yaw Drift Correction: extracts pure yaw component via relative quaternion q_rel = q_robot ⊗ q_motion0⁻¹, builds _init_to_world rotation matrix to align reference motion anchor pose to robot current heading, avoiding ZYX Euler singularity coupling at pitch=±90°, ensuring robot does not generate unwanted turning due to initial heading offset",
+        "sort_order": 7,
+        "id": 57,
+        "project_id": 5
+      }
+    ],
+    "tags": [],
+    "created_at": "2026-08-14T00:00:00",
+    "updated_at": "2026-08-14T00:00:00"
+  },
+  {
+    "slug": "research-assistant",
+    "title": "Research Assistant",
+    "title_en": "Research Assistant",
+    "subtitle": "16 Agent · LangGraph 多智能体 · 学术研究全流程",
+    "subtitle_en": "16 Agents · LangGraph Multi-Agent · Full Academic Research Pipeline",
+    "category": "Multi-Agent Systems",
+    "category_en": "Multi-Agent Systems",
+    "brief": "LangGraph StateGraph 编排的 16 智能体学术研究全流程系统。星形拓扑下专业智能体协作完成文献检索、实验设计、论文写作；AGENTREVIEW + REBUTTALAGENT 双阶段模拟审稿流程；Chainlit 交互界面 + LangSmith 全程追踪。",
+    "brief_en": "A 16-agent academic research pipeline orchestrated by LangGraph StateGraph. Specialized agents in a star topology collaborate through literature retrieval, experiment design, and paper writing; AGENTREVIEW + REBUTTALAGENT simulate two-phase peer review; Chainlit UI + LangSmith end-to-end tracing.",
+    "media_type": "video",
+    "video_path": "/media/research_assistant.mp4",
+    "video_left_path": null,
+    "video_left_label": null,
+    "video_left_label_en": null,
+    "video_right_path": null,
+    "video_right_label": null,
+    "video_right_label_en": null,
+    "poster_path": null,
+    "code_path": "/code/research-assistant.zip",
+    "code_label": null,
+    "code_label_en": null,
+    "results_path": null,
+    "results_label": null,
+    "results_label_en": null,
+    "gallery": null,
+    "github_url": "https://github.com/jokeringothem-cmyk/research-assistant-",
+    "bg_color": "bg-white",
+    "sort_order": 8,
+    "id": 6,
+    "highlights": [
+      {
+        "content": "16 个专业智能体：文献检索、论文分析、代码生成、实验设计、写作、审稿、驳斥等——星形拓扑协作",
+        "content_en": "16 Specialized Agents: literature retrieval, paper analysis, code generation, experiment design, writing, review, rebuttal — star-topology collaboration",
+        "sort_order": 0,
+        "id": 24,
+        "project_id": 5
+      },
+      {
+        "content": "LangGraph StateGraph 编排 + PostgresSaver 持久化检查点（SQLite 本地回退）",
+        "content_en": "LangGraph StateGraph orchestration + PostgresSaver persistent checkpointing (SQLite local fallback)",
+        "sort_order": 1,
+        "id": 25,
+        "project_id": 5
+      },
+      {
+        "content": "Chainlit + CLI 双界面：Web 交互式研究 + 命令行批处理自动化",
+        "content_en": "Chainlit + CLI Dual Interface: interactive web-based research + command-line batch automation",
+        "sort_order": 2,
+        "id": 26,
+        "project_id": 5
+      },
+      {
+        "content": "PPT-Master 混合幻灯片：从研究成果自动生成学术演示文稿",
+        "content_en": "PPT-Master Hybrid Slides: auto-generates academic presentations from research outputs",
+        "sort_order": 3,
+        "id": 27,
+        "project_id": 5
+      },
+      {
+        "content": "AGENTREVIEW + REBUTTALAGENT：双阶段学术审稿模拟——审稿后生成驳斥回应",
+        "content_en": "AGENTREVIEW + REBUTTALAGENT: two-phase academic peer review simulation — review then generate rebuttal responses",
+        "sort_order": 4,
+        "id": 28,
+        "project_id": 5
+      },
+      {
+        "content": "LangSmith 全程追踪与监控",
+        "content_en": "LangSmith end-to-end tracing and monitoring",
+        "sort_order": 5,
+        "id": 29,
+        "project_id": 5
+      }
+    ],
+    "tags": [],
+    "created_at": "2026-06-19T08:04:04",
+    "updated_at": "2026-06-19T08:04:04"
+  },
+  {
+    "slug": "fint",
+    "title": "Tunnel Searcher",
+    "title_en": "Tunnel Searcher",
+    "subtitle": "狭窄隧道自主飞行 · EDF 距离场 · B 样条轨迹优化 · FastLIO 定位",
+    "subtitle_en": "Narrow Tunnel Autonomous Flight · EDF Distance Field · B-Spline Trajectory Optimization · FastLIO Localization",
+    "category": "Autonomous Flight",
+    "category_en": "Autonomous Flight",
+    "brief": "首个在 0.5m 直径真实隧道实现全方向自主飞行的四旋翼系统。EDF 距离场实时建图、一维动力学 A* 降维搜索、B 样条多目标轨迹优化联合考虑光流质量与气流扰动；FastLIO 紧耦合里程计提供无 GPS 定位；神经网络在线检测感知缺陷并触发降级恢复。",
+    "brief_en": "The first quadrotor system for omnidirectional autonomous flight through real 0.5 m tunnels. EDF distance field mapping, 1D kinodynamic A* search, and B-spline multi-objective optimization jointly account for optical flow quality and airflow disturbance; FastLIO tightly-coupled odometry enables GPS-denied localization; neural network detects perception defects online and triggers degraded recovery.",
+    "media_type": "video",
+    "video_path": "/media/fint_video.mp4",
+    "video_left_path": null,
+    "video_left_label": null,
+    "video_left_label_en": null,
+    "video_right_path": null,
+    "video_right_label": null,
+    "video_right_label_en": null,
+    "poster_path": "/media/fint_detail.jpg",
+    "code_path": "/code/fint.zip",
+    "code_label": null,
+    "code_label_en": null,
+    "results_path": null,
+    "results_label": null,
+    "results_label_en": null,
+    "gallery": "[{\"type\": \"image\", \"path\": \"/media/fint_detail.jpg\", \"label\": \"Tunnel Searcher 系统架构与硬件平台\"}]",
+    "github_url": "https://github.com/jokeringothem-cmyk/fint-searcher",
+    "bg_color": "bg-[#f5f5f7]",
+    "sort_order": 9,
+    "id": 7,
+    "highlights": [
+      {
+        "content": "首次实现四旋翼在 0.5m 直径真实狭窄隧道内的任意方向自主穿行",
+        "content_en": "First-ever autonomous omnidirectional quadrotor flight through real narrow tunnels as small as 0.5 m in diameter",
+        "sort_order": 0,
+        "id": 30,
+        "project_id": 6
+      },
+      {
+        "content": "EDF 距离场建图 + 霍夫圆/矩形检测 + CNN 形状分类器——实时感知隧道截面几何结构",
+        "content_en": "EDF distance field mapping + Hough circle/rectangle detection + CNN shape classifier — real-time tunnel cross-section geometry perception",
+        "sort_order": 1,
+        "id": 31,
+        "project_id": 6
+      },
+      {
+        "content": "一维动力学 A* 搜索：将 3D 隧道规划降维为沿中心线的位置-速度二维状态空间搜索，生成动力学可行初解",
+        "content_en": "1D Kinodynamic A* Search: reduces 3D tunnel planning to 2D position-velocity state-space search along the centerline, producing a kinodynamically feasible initial solution",
+        "sort_order": 2,
+        "id": 32,
+        "project_id": 6
+      },
+      {
+        "content": "B 样条多目标轨迹优化：NLopt 优化控制点，联合考虑平滑性、障碍物距离、视觉光流质量与气流扰动抑制",
+        "content_en": "B-Spline Multi-Objective Trajectory Optimization: NLopt optimizes control points jointly considering smoothness, obstacle distance, visual optical flow quality, and airflow disturbance rejection",
+        "sort_order": 3,
+        "id": 33,
+        "project_id": 6
+      },
+      {
+        "content": "光流 + 气流扰动联合建模：将视觉质量与扰动纳入轨迹优化代价函数而非后处理，实现感知-规划闭环",
+        "content_en": "Optical Flow + Airflow Disturbance Joint Modeling: integrates visual quality and disturbance into the trajectory optimization cost function rather than post-processing, closing the perception-planning loop",
+        "sort_order": 4,
+        "id": 34,
+        "project_id": 6
+      },
+      {
+        "content": "FastLIO 紧耦合 LiDAR-IMU 里程计：作为前端定位观测模块，提供高频率低延迟的无人机位姿估计，支撑隧道无 GPS 自主飞行",
+        "content_en": "FastLIO Tightly-Coupled LiDAR-IMU Odometry: front-end localization module providing high-frequency low-latency pose estimation for GPS-denied tunnel flight",
+        "sort_order": 5,
+        "id": 35,
+        "project_id": 6
+      },
+      {
+        "content": "感知缺陷在线检测：人工标注感知失效样本构建训练集 → 训练神经网络分类器识别缺陷位置 → 在线推理检测视觉算法输出异常，触发降级恢复策略确保飞行安全",
+        "content_en": "Perception Defect Online Detection: manually annotate perception failure samples → train neural network classifier to identify defect locations → online inference detects visual algorithm output anomalies, triggering degraded recovery strategies to ensure flight safety",
+        "sort_order": 6,
+        "id": 36,
+        "project_id": 6
+      },
+      {
+        "content": "完整 ROS 仿真生态：SO3 控制、VINS-Multi 多相机状态估计、隧道入口 Marker 检测、RViz 可视化",
+        "content_en": "Complete ROS Simulation Ecosystem: SO3 control, VINS-Multi multi-camera state estimation, tunnel entrance marker detection, RViz visualization",
+        "sort_order": 7,
+        "id": 37,
+        "project_id": 6
+      }
+    ],
+    "tags": [],
+    "created_at": "2026-06-19T08:04:04",
+    "updated_at": "2026-06-19T08:04:04"
+  },
+  {
+    "slug": "scan-planner",
+    "title": "Search Planner",
+    "title_en": "Search Planner",
+    "subtitle": "开放词汇视觉搜索 · 2.5D A* 混合探索 · SCAN-Planner B 样条轨迹 · NP3O 运动控制",
+    "subtitle_en": "Open-Vocabulary Visual Search · 2.5D A* Hybrid Exploration · SCAN-Planner B-Spline Trajectory · NP3O Locomotion",
+    "category": "Vision-Language-Navigation",
+    "category_en": "Vision-Language Navigation",
+    "brief": "面向四足机器人的开放词汇 3D 物体搜索系统。LLM 语义引导 + YOLOv8-World v2 开放词汇检测 + CLAHE 自适应光照预处理，构建 SDF 占用网格与语义置信度地图。2.5D A* 混合 Frontier 探索按优先级执行：高置信检测 → Frontier 开发 → Frontier 探索 → 卡障逃逸。SCAN-Planner B 样条轨迹优化（双圆柱碰撞模型 + L-BFGS）输出平滑动力学可行路径，NP3O 策略（70 维观测 ONNX 推理）执行低层运动控制。WebSocket 技能服务器提供 6 项技能接口，边缘部署于 NVIDIA Jetson Orin NX。",
+    "brief_en": "An open-vocabulary 3D object search system for quadruped robots. LLM semantic guidance + YOLOv8-World v2 open-vocabulary detection + CLAHE adaptive lighting preprocessing build SDF occupancy grids and semantic confidence maps. 2.5D A* hybrid frontier exploration executes by priority: high-confidence detection → frontier exploitation → frontier exploration → stuck escape. SCAN-Planner B-spline trajectory optimization (twin-cylinder collision model + L-BFGS) produces smooth, dynamically feasible paths; NP3O policy (70-dim observation, ONNX inference) executes low-level locomotion control. WebSocket skill server provides 6 skill APIs, deployed on NVIDIA Jetson Orin NX.",
+    "media_type": "gallery",
+    "video_path": null,
+    "video_left_path": null,
+    "video_left_label": null,
+    "video_left_label_en": null,
+    "video_right_path": null,
+    "video_right_label": null,
+    "video_right_label_en": null,
+    "poster_path": "/media/scan_planner.jpg",
+    "code_path": null,
+    "code_label": null,
+    "code_label_en": null,
+    "results_path": null,
+    "results_label": null,
+    "results_label_en": null,
+    "gallery": "[{\"type\": \"image\", \"path\": \"/media/scan_planner_framework.jpg\", \"label\": \"系统架构总览\"}]",
+    "github_url": "https://github.com/jokeringothem-cmyk/search-planner",
+    "bg_color": "bg-white",
+    "sort_order": 10,
+    "id": 8,
+    "highlights": [
+      {
+        "content": "开放词汇视觉搜索：YOLOv8-World v2 + ByteTrack，CLAHE 自适应光照预处理，动态置信度阈值（暗光 0.18 / 正常 0.30 / 过曝 0.25）",
+        "content_en": "Open-Vocabulary Visual Search: YOLOv8-World v2 + ByteTrack, CLAHE adaptive lighting preprocessing, dynamic confidence thresholds (dark 0.18 / normal 0.30 / overexposed 0.25)",
+        "sort_order": 0,
+        "id": 43,
+        "project_id": 8
+      },
+      {
+        "content": "语义引导混合探索：LLM 同义词扩展（~40 类）+ 2.5D A* 优先级策略——高置信检测 → Frontier 开发 → Frontier 探索 → 卡障逃逸",
+        "content_en": "Semantic-Guided Hybrid Exploration: LLM synonym expansion (~40 categories) + 2.5D A* priority strategy — high-confidence detection → frontier exploitation → frontier exploration → stuck escape",
+        "sort_order": 1,
+        "id": 44,
+        "project_id": 8
+      },
+      {
+        "content": "多地图融合：SDF 3D 对数 odds 占用网格 + 物体置信度地图 + Frontier 边界检测 + 多视角置信度融合",
+        "content_en": "Multi-Map Fusion: SDF 3D log-odds occupancy grid + object confidence map + frontier boundary detection + multi-view confidence fusion",
+        "sort_order": 2,
+        "id": 45,
+        "project_id": 8
+      },
+      {
+        "content": "SCAN-Planner B 样条轨迹：双圆柱碰撞模型（7 点采样）+ Z 梯度抑制（×0.1）+ 地形感知高度平滑 + L-BFGS 优化",
+        "content_en": "SCAN-Planner B-Spline Trajectory: twin-cylinder collision model (7-point sampling) + Z-gradient suppression (×0.1) + terrain-aware height smoothing + L-BFGS optimization",
+        "sort_order": 3,
+        "id": 46,
+        "project_id": 8
+      },
+      {
+        "content": "NP3O 运动控制：70 维观测（速度/IMU/关节/足端高度/地形剖面），ONNX Runtime 推理，Jetson Orin NX 边缘部署",
+        "content_en": "NP3O Locomotion Control: 70-dim observation (velocity/IMU/joints/foot clearance/terrain profile), ONNX Runtime inference, Jetson Orin NX edge deployment",
+        "sort_order": 4,
+        "id": 47,
+        "project_id": 8
+      },
+      {
+        "content": "可选传感器融合：滑动窗口因子图（窗口=10）紧耦合 IMU 预积分 + GPS + LiDAR 扫描匹配 + 视觉重投影，可靠性感知权重调度",
+        "content_en": "Optional Sensor Fusion: sliding-window factor graph (window=10) tightly coupling IMU preintegration + GPS + LiDAR scan matching + visual reprojection, with reliability-aware weight scheduling",
+        "sort_order": 5,
+        "id": 48,
+        "project_id": 8
+      }
+    ],
+    "tags": [],
+    "created_at": "2026-06-19T08:04:04",
+    "updated_at": "2026-06-19T08:04:04"
+  },
+  {
+    "slug": "omni-control",
+    "title": "Omni Swarm",
+    "title_en": "Omni Swarm",
+    "subtitle": "全驱动倾转旋翼 · PX4 飞控 · 控制分配 · 集群预留",
+    "subtitle_en": "Fully-Actuated Tiltrotor · PX4 Flight Control · Control Allocation · Swarm Reserve",
+    "category": "Flight Control Systems",
+    "category_en": "Flight Control Systems",
+    "brief": "基于 PX4 飞控框架的全驱动倾转旋翼控制模块。解析推力分配算法将三轴力与力矩实时映射到四个倾转舵机 + 电机，突破传统四旋翼欠驱动限制，实现悬停全向运动。uORB 消息总线深度集成，Gazebo SITL 仿真验证。",
+    "brief_en": "A fully-actuated tiltrotor control module built on PX4 flight control. Analytical thrust allocation maps desired 3-axis forces and torques to four tilt servos + motors in real-time, breaking the under-actuation limitation of conventional quadrotors for omnidirectional hover. Deep uORB integration with Gazebo SITL simulation.",
+    "media_type": "image",
+    "video_path": null,
+    "video_left_path": null,
+    "video_left_label": null,
+    "video_left_label_en": null,
+    "video_right_path": null,
+    "video_right_label": null,
+    "video_right_label_en": null,
+    "poster_path": "/media/omni_control.jpg",
+    "code_path": "/code/omni-control.zip",
+    "code_label": null,
+    "code_label_en": null,
+    "results_path": null,
+    "results_label": null,
+    "results_label_en": null,
+    "gallery": null,
+    "github_url": "https://github.com/jokeringothem-cmyk/omni-swarm-",
+    "bg_color": "bg-[#f5f5f7]",
+    "sort_order": 11,
+    "id": 9,
+    "highlights": [
+      {
+        "content": "全驱动控制分配：解析公式将期望三轴力与力矩实时映射到四个倾转舵机 + 四个电机，突破传统四旋翼欠驱动限制",
+        "content_en": "Fully-Actuated Control Allocation: analytical formulas map desired 3-axis forces and torques in real-time to four tilt servos + four motors, breaking through the under-actuated limitation of conventional quadrotors",
+        "sort_order": 0,
+        "id": 38,
+        "project_id": 7
+      },
+      {
+        "content": "PX4 原生模块：uORB 消息总线集成，订阅姿态/角速度/遥控器输入，发布舵机/电机输出，深度嵌入 PX4 生态",
+        "content_en": "PX4 Native Module: uORB message bus integration — subscribes to attitude/angular rate/RC input, publishes servo/motor output — deeply embedded in the PX4 ecosystem",
+        "sort_order": 1,
+        "id": 39,
+        "project_id": 7
+      },
+      {
+        "content": "SITL 仿真支持：提供完整 Gazebo SDF 模型 + ROMFS 启动脚本，可软件在环仿真验证全驱动控制逻辑",
+        "content_en": "SITL Simulation Support: complete Gazebo SDF model + ROMFS startup scripts for software-in-the-loop validation of fully-actuated control logic",
+        "sort_order": 2,
+        "id": 40,
+        "project_id": 7
+      },
+      {
+        "content": "角速度 PID 控制：定制内环控制器，参数可调，适配倾转旋翼独特动力学特性",
+        "content_en": "Angular Rate PID Control: custom inner-loop controller with tunable parameters adapted to the unique tiltrotor dynamics",
+        "sort_order": 3,
+        "id": 41,
+        "project_id": 7
+      },
+      {
+        "content": "集群架构预留：swarm_bridge 模块定义 swarm_state 消息（模块 ID、相对位置、组合状态），支持未来分布式集群扩展",
+        "content_en": "Swarm Architecture Reserved: swarm_bridge module defines swarm_state messages (module ID, relative position, formation state) for future distributed swarm expansion",
+        "sort_order": 4,
+        "id": 42,
+        "project_id": 7
+      }
+    ],
+    "tags": [],
+    "created_at": "2026-06-19T08:04:04",
+    "updated_at": "2026-06-19T08:04:04"
+  },
+  {
+    "slug": "gaussian-splatting",
+    "title": "Gaussian Splatting Pipeline",
+    "title_en": "Gaussian Splatting Pipeline",
+    "subtitle": "COLMAP 增量式 SfM · 3DGS 可微光栅化 · 无 CUDA 本地训练 · Web 实时查看 · 面向工厂仪器数字化",
+    "subtitle_en": "COLMAP Incremental SfM · 3DGS Differentiable Rasterization · CUDA-Free Local Training · Real-Time Web Viewing · Toward Instrument Digitization",
+    "category": "3D Reconstruction",
+    "category_en": "3D Reconstruction",
+    "brief": "一条从手持拍摄到网页可交互三维资产的完整重建链路。COLMAP 增量式 SfM 解算相机位姿与稀疏点云，3D Gaussian Splatting 以各向异性高斯显式表达场景并通过可微光栅化优化；受限于没有独立显卡，训练改用 Rust + wgpu 的 Brush 走 Vulkan 后端，在核显笔记本上完成 15000 步优化。自研 Python 管线负责采集体检、包围盒裁剪、雾状高斯清理与正交视图测量，最终压缩为 8.1 MB 的 .ksplat 在浏览器实时渲染。下一步是把这条链路用于工厂实验仪器的数字化：把实物变成可量测、可远程查看、可按部件拆解的三维资产。",
+    "brief_en": "A complete reconstruction chain from handheld capture to an interactive 3D asset on the web. COLMAP incremental SfM solves camera poses and a sparse point cloud; 3D Gaussian Splatting represents the scene as explicit anisotropic Gaussians optimized through differentiable rasterization. With no discrete GPU available, training runs on Brush (Rust + wgpu) over a Vulkan backend, completing 15000 steps on an integrated-graphics laptop. Custom Python tooling handles capture QA, bounding-box cropping, haze-Gaussian cleanup and orthographic measurement, and the result is compressed to an 8.1 MB .ksplat rendered live in the browser. The next step is applying this chain to factory instruments — turning physical hardware into measurable, remotely viewable, part-decomposable 3D assets.",
+    "media_type": "gallery",
+    "video_path": null,
+    "video_left_path": null,
+    "video_left_label": null,
+    "video_left_label_en": null,
+    "video_right_path": null,
+    "video_right_label": null,
+    "video_right_label_en": null,
+    "poster_path": null,
+    "code_path": null,
+    "code_label": null,
+    "code_label_en": null,
+    "results_path": null,
+    "results_label": null,
+    "results_label_en": null,
+    "gallery": "[{\"type\": \"splat\", \"path\": \"/media/truck.ksplat\", \"label\": \"浏览器内实时渲染的高斯点云（拖拽旋转 / 滚轮缩放）\"}, {\"type\": \"image\", \"path\": \"/media/gs_steps.jpg\", \"label\": \"训练收敛：2500 步 vs 15000 步\"}]",
+    "github_url": null,
+    "bg_color": "bg-white",
+    "sort_order": 12,
+    "id": 10,
+    "highlights": [
+      {
+        "content": "场景表达：3D Gaussian Splatting（SIGGRAPH 2023）用一组各向异性 3D 高斯显式表示场景，每个高斯 59 维参数（位置 / 协方差 / 不透明度 / 球谐系数），前向可微光栅化取代体渲染采样，训练中自适应密度控制做克隆-分裂-剪枝",
+        "content_en": "Scene Representation: 3D Gaussian Splatting (SIGGRAPH 2023) represents the scene explicitly as anisotropic 3D Gaussians, 59 parameters each (position / covariance / opacity / spherical harmonics). Differentiable rasterization replaces volumetric sampling, with adaptive density control cloning, splitting and pruning during training",
+        "sort_order": 0,
+        "id": 49,
+        "project_id": 9
+      },
+      {
+        "content": "相机位姿求解：COLMAP 增量式 SfM —— SIFT 特征提取 → 近邻匹配 → RANSAC 几何校验 → 三角化 → PnP 增量注册 + Bundle Adjustment 联合优化；注册率低于 90% 直接重拍，避免把位姿误差带进训练",
+        "content_en": "Pose Estimation: COLMAP incremental SfM — SIFT extraction → nearest-neighbor matching → RANSAC geometric verification → triangulation → incremental PnP registration + bundle adjustment. Below 90% registration the capture is redone rather than letting pose error leak into training",
+        "sort_order": 1,
+        "id": 50,
+        "project_id": 9
+      },
+      {
+        "content": "无 CUDA 本地训练：改用 Rust + wgpu 实现的 Brush 走 Vulkan 后端，在 Intel 核显笔记本上跑完 15000 步（88 分钟，150 万高斯，PSNR 25.68 / SSIM 0.889），2500 步时已接近可用画质",
+        "content_en": "CUDA-Free Local Training: Brush (Rust + wgpu) on a Vulkan backend trains 15000 steps on an Intel integrated-GPU laptop — 88 minutes, 1.5M Gaussians, PSNR 25.68 / SSIM 0.889 — with usable quality already reached by step 2500",
+        "sort_order": 2,
+        "id": 51,
+        "project_id": 9
+      },
+      {
+        "content": "高斯点云后处理：自研 crop / clean 管线，包围盒裁剪加亮度-不透明度-尺度三条件 AND 复合过滤，剔除 29305 个漂浮雾状高斯，同时保住深色轮胎和高反光镀铬件不被误删",
+        "content_en": "Gaussian Post-Processing: A custom crop / clean pipeline combines bounding-box cropping with an AND-composed luminance / opacity / scale filter, removing 29305 floating haze Gaussians while preserving dark tires and specular chrome",
+        "sort_order": 3,
+        "id": 52,
+        "project_id": 9
+      },
+      {
+        "content": "采集质量门控：check_captures.py 批量读 EXIF、用拉普拉斯方差测糊、比对全局亮度一致性，拍完当场判定曝光和白平衡是否锁死、分辨率是否统一，防止 COLMAP 把同一台相机拆成多个内参",
+        "content_en": "Capture Quality Gate: check_captures.py batch-reads EXIF, measures blur via Laplacian variance and checks global brightness consistency, verifying on the spot that exposure and white balance are locked and resolution is uniform — otherwise COLMAP splits one camera into several intrinsics",
+        "sort_order": 4,
+        "id": 53,
+        "project_id": 9
+      },
+      {
+        "content": "Web 端交付：PLY 58.7 MB 经球谐降阶与量化压成 8.1 MB .ksplat，配合懒加载客户端组件在浏览器 WebGL 实时渲染，关闭 SharedArrayBuffer 以免整站被迫开启 COOP/COEP",
+        "content_en": "Web Delivery: A 58.7 MB PLY is compressed to an 8.1 MB .ksplat via SH-degree reduction and quantization, rendered live in the browser through a lazy-loaded WebGL component. SharedArrayBuffer is disabled so the whole site is not forced into COOP/COEP isolation",
+        "sort_order": 5,
+        "id": 54,
+        "project_id": 9
+      },
+      {
+        "content": "工厂落地方向：把 50×80×30 cm 级实验仪器数字化为可测量的三维资产 —— 正交视图直接量取尺寸、远程验收与操作培训，后续接高斯分割做部件级拆解与状态标注",
+        "content_en": "Toward Factory Deployment: Digitizing 50×80×30 cm lab instruments into measurable 3D assets — dimensions read straight off orthographic views, remote acceptance and operator training, with Gaussian segmentation planned for part-level decomposition and status annotation",
+        "sort_order": 6,
+        "id": 55,
+        "project_id": 9
+      }
+    ],
+    "tags": [],
+    "created_at": "2026-08-01T23:00:00",
+    "updated_at": "2026-08-01T23:00:00"
+  }
+]

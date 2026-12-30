@@ -7,8 +7,8 @@ import { useLocale } from "@/lib/locale";
 function Hamburger({ open, onClick }: { open: boolean; onClick: () => void }) {
   return (
     <button
-      onClick={onClick}
-      className="sm:hidden relative w-8 h-8 flex flex-col items-center justify-center gap-1.5 z-50"
+      onClick={onClick} aria-expanded={open}
+      className="relative w-8 h-8 flex flex-col items-center justify-center gap-1.5 z-50"
       aria-label={open ? "Close menu" : "Open menu"}
     >
       <span
@@ -67,12 +67,14 @@ export function Nav({ projects }: { projects: Project[] }) {
 
   // Lock body scroll when menu is open
   useEffect(() => {
+    const escape = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false) };
+    document.addEventListener("keydown", escape);
     if (menuOpen) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
     }
-    return () => { document.body.style.overflow = ""; };
+    return () => { document.removeEventListener("keydown", escape); document.body.style.overflow = ""; };
   }, [menuOpen]);
 
   const handleEnter = useCallback((e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -81,7 +83,7 @@ export function Nav({ projects }: { projects: Project[] }) {
     if (!container) return;
     const cr = container.getBoundingClientRect();
     const lr = link.getBoundingClientRect();
-    setPill({ left: lr.left - cr.left, width: lr.width });
+    setPill({ left: lr.left - cr.left + container.scrollLeft, width: lr.width });
   }, []);
 
   const handleLeave = useCallback(() => setPill(null), []);
@@ -103,10 +105,10 @@ export function Nav({ projects }: { projects: Project[] }) {
         </a>
 
         {/* Desktop nav links */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 min-w-0 ml-4">
           <div
             ref={containerRef}
-            className="hidden sm:flex items-center gap-1 relative"
+            className="hidden sm:flex items-center gap-1 relative overflow-x-auto whitespace-nowrap scrollbar-none"
             onMouseLeave={handleLeave}
           >
             {pill && (
@@ -115,7 +117,7 @@ export function Nav({ projects }: { projects: Project[] }) {
                 style={{ left: pill.left, width: pill.width, transition: "left 0.3s cubic-bezier(0.16, 1, 0.3, 1), width 0.3s cubic-bezier(0.16, 1, 0.3, 1)" }}
               />
             )}
-            {projects.map((p) => (
+            {projects.slice(0, 3).map((p) => (
               <a
                 key={p.slug}
                 href={`#${p.slug}`}
@@ -128,7 +130,7 @@ export function Nav({ projects }: { projects: Project[] }) {
           </div>
 
           {/* Desktop language toggle */}
-          <div className="hidden sm:block">
+          <div className="hidden sm:block shrink-0 whitespace-nowrap">
             <LangToggle />
           </div>
 
@@ -139,10 +141,10 @@ export function Nav({ projects }: { projects: Project[] }) {
 
       {/* Mobile menu overlay */}
       <div
-        className={`fixed inset-0 z-40 sm:hidden transition-all duration-400 ${
+        className={`fixed inset-x-0 top-0 h-dvh z-40 transition-all duration-400 ${
           menuOpen
             ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
+            : "invisible opacity-0 pointer-events-none"
         }`}
       >
         {/* Backdrop */}
@@ -152,8 +154,8 @@ export function Nav({ projects }: { projects: Project[] }) {
         />
 
         {/* Menu content */}
-        <div className="relative z-10 flex flex-col h-full pt-20 pb-8 px-6 overflow-y-auto">
-          <nav className="flex flex-col gap-1">
+        <div className="relative z-10 flex flex-col h-full max-w-3xl mx-auto pt-16 pb-8 px-6 overflow-y-auto">
+          <nav className="grid sm:grid-cols-2 gap-x-8 gap-y-1">
             {projects.map((p, i) => (
               <a
                 key={p.slug}

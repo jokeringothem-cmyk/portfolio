@@ -39,7 +39,7 @@ function collectMedia(p: Project, leftLabel?: string, rightLabel?: string): Medi
     if (p.video_right_path) items.push({ type: "video", path: p.video_right_path, label: rightLabel });
   } else if (p.media_type === "video" && p.video_path) {
     items.push({ type: "video", path: p.video_path });
-  } else if (p.media_type === "image" && p.poster_path) {
+  } else if ((p.media_type === "image" || p.media_type === "gallery") && p.poster_path) {
     items.push({ type: "image", path: p.poster_path });
   }
   if (p.gallery) {
